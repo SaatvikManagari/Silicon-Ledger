@@ -69,6 +69,12 @@ jobs:
         with:
           ref: main
       - uses: actions/configure-pages@v5
+      # Stamp script/stylesheet links with the commit id so browsers never pair new HTML with cached old JS/CSS.
+      - name: Cache-bust assets
+        run: |
+          V=$(git rev-parse --short HEAD)
+          sed -i -E "s#(assets/(js|css)/[a-z_-]+\.(js|css))\"#\1?v=${V}\"#g" index.html business.html
+          grep -oE 'assets/(js|css)/[^"]+' index.html business.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .
