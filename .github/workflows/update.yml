@@ -59,13 +59,11 @@ jobs:
         run: |
           echo "::warning::paper=${{ steps.paper.outcome }} business=${{ steps.business.outcome }}"
 
-  deploy:
+  # Package the site in its own job so the artifact is fully registered before deploy-pages looks for it.
+  build:
     needs: collect
     if: always() && (needs.collect.result == 'success' || needs.collect.result == 'skipped')
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -74,5 +72,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .
+
+  deploy:
+    needs: build
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
