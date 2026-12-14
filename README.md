@@ -50,7 +50,7 @@ Each collector merges with the previous data. Stories stay for a set time instea
 
 **Refreshing by hand.** Each page header has two controls:
 - **↻ Refresh** loads the latest published edition straight away, without reloading the page.
-- **Collect now ↗** opens the workflow on GitHub. Click **Run workflow** there to collect immediately. The page then checks every 30 seconds and loads the new edition when it's published, usually within 3–5 minutes.
+- **⚡ Collect now** (owner only) starts a collection run straight from the page. The page then checks every 30 seconds and loads the new edition when it's published, usually within 3–5 minutes. The button only appears in a browser that holds the owner key. To set it up, click **Owner** in the page footer and paste a GitHub fine-grained token with *Repository access: only Silicon-Ledger* and *Permissions → Actions: Read and write*. The key is stored only in that browser (`localStorage`) and is sent only to `api.github.com`. Remove it from the same dialog, or revoke it on GitHub at any time. Without a key, use **Actions → Collect and publish → Run workflow** on GitHub.
 
 Open pages also check for a newer edition every 5 minutes, and whenever you return to the tab. When one is found, a "New edition available · Load it" banner appears.
 

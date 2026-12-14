@@ -33,7 +33,9 @@
         <button id="refreshBtn" class="ghost mono refresh" type="button" title="Load the latest published edition">
           <span class="spin" aria-hidden="true">↻</span> <span class="refresh-label">Refresh</span>
         </button>
-        <a id="collectNow" class="ghost mono" hidden target="_blank" rel="noopener" title="Repository owner: run the collector now on GitHub. This page loads the new edition automatically when it is published.">Collect now ↗</a>
+        <button id="collectNow" class="ghost mono" type="button" hidden aria-label="Collect now" title="Run the collector now. The new edition loads here automatically in about 3–5 minutes.">
+          <span aria-hidden="true">⚡</span> <span class="refresh-label">Collect now</span>
+        </button>
         <button id="themeToggle" class="ghost mono" type="button" aria-label="Switch colour theme">
           <span aria-hidden="true">◐</span> <span id="themeName">Litho</span>
         </button>
@@ -77,7 +79,7 @@
   <footer class="footer wrap">
     <div class="footer-rule"></div>
     <p>The Silicon Ledger is an automated digest. Headlines and short excerpts belong to their publishers and link to the original stories.</p>
-    <p class="mono"><a href="#/sources">Sources desk</a> · <a id="repoLink" href="#/sources">Add a source</a> · Hosted on GitHub Pages</p>
+    <p class="mono"><a href="#/sources">Sources desk</a> · <a id="repoLink" href="#/sources">Add a source</a> · Hosted on GitHub Pages · <button type="button" id="ownerOpen" class="linkish">Owner</button></p>
   </footer>
 
   <script type="module" src="assets/js/app.js"></script>

@@ -495,11 +495,11 @@ async function backgroundCheck() {
     if (isNewer(x)) { state.pending = x; renderNotice(); } else showUpdated();
   } catch { /* offline: try later */ }
 }
-function watchForNewEdition() {
+function watchForNewEdition(msg = 'Collecting… ready in ~3–5 min') {
   clearInterval(watchTimer);
   const started = Date.now(), link = $('#collectNow');
   link.dataset.busy = '';
-  flashStatus('Waiting for the new edition (about 3–5 min)…', WATCH_FOR);
+  flashStatus(msg, WATCH_FOR);
   watchTimer = setInterval(async () => {
     try {
       const x = await fetchLatest();
@@ -510,11 +510,23 @@ function watchForNewEdition() {
 }
 function setupRefresh() {
   $('#refreshBtn').addEventListener('click', manualRefresh);
-  const repo = repoSlug(), link = $('#collectNow');
+  // Owner-only "⚡ Collect now": shown only in a browser that holds the owner's GitHub key (see owner.js).
+  const repo = repoSlug();
   if (repo) {
-    link.href = `https://github.com/${repo}/actions/workflows/update.yml`;
-    link.hidden = false;
-    link.addEventListener('click', watchForNewEdition);
+    import(`./owner.js${new URL(import.meta.url).search}`).then(({ setupOwner, startCollection }) => {
+      setupOwner({
+        repo,
+        onCollect: async () => {
+          const b = $('#collectNow');
+          if (b.dataset.busy !== undefined) return;
+          b.dataset.busy = '';
+          flashStatus('Starting collection…', 30e3);
+          const res = await startCollection(repo);
+          if (res.ok) watchForNewEdition(res.already ? 'Collection already running… waiting for it' : undefined);
+          else { delete b.dataset.busy; flashStatus(res.short, 10e3); $('#updated').title = res.message; }
+        },
+      });
+    }).catch(() => { /* owner controls are optional */ });
   }
   setInterval(backgroundCheck, CHECK_EVERY);
   setInterval(showUpdated, 60e3);
