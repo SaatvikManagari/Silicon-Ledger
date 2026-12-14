@@ -48,6 +48,12 @@ Then open http://localhost:8417.
 
 Each collector merges with the previous data. Stories stay for a set time instead of vanishing when a feed rolls over, and a source that fails keeps its last good items. Its error shows on the Sources Desk. Pushing code to `main` also redeploys the site.
 
+**Refreshing by hand.** Each page header has two controls:
+- **↻ Refresh** loads the latest published edition straight away, without reloading the page.
+- **Collect now ↗** opens the workflow on GitHub. Click **Run workflow** there to collect immediately. The page then checks every 30 seconds and loads the new edition when it's published, usually within 3–5 minutes.
+
+Open pages also check for a newer edition every 5 minutes, and whenever you return to the tab. When one is found, a "New edition available · Load it" banner appears.
+
 Pages must be set to **Settings → Pages → Source: GitHub Actions**. The setup already did this.
 
 To run a collector by hand: `python scripts/collect.py` or `python scripts/collect_business.py` (Python 3.10+, no packages needed).
