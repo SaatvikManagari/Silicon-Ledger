@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business &amp; Markets · The Silicon Ledger</title>
+  <meta name="description" content="Semiconductor deals, funding, earnings, investment and market data.">
+  <link rel="icon" href="assets/img/wafer.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/business.css">
+  <script>
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('sl.theme'));
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'litho' : 'paper';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="biz">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="utility wrap">
+      <span id="dateline" class="mono"></span>
+      <span class="mono edition">Business &amp; Markets supplement</span>
+      <div class="util-right">
+        <span id="updated" class="mono"></span>
+        <button id="themeToggle" class="ghost mono" type="button" aria-label="Switch colour theme">
+          <span aria-hidden="true">◐</span> <span id="themeName">Litho</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nameplate biz-nameplate wrap">
+      <p class="biz-over mono">The Silicon Ledger</p>
+      <h1 class="title">Business &amp; Markets</h1>
+      <p class="motto">Deals, money and market data across the chip industry</p>
+    </div>
+
+    <nav class="sections wrap" aria-label="Business sections">
+      <div class="section-links">
+        <a href="#markets">Markets</a>
+        <a href="#deals">Deals</a>
+        <a href="#funding">Funding</a>
+        <a href="#earnings">Earnings</a>
+        <a href="#investment">Investment</a>
+        <a href="#wire">Wire</a>
+        <a href="#biz-sources">Sources</a>
+        <a href="index.html" class="nav-business">← Main paper</a>
+      </div>
+    </nav>
+
+    <div class="ticker quotes" aria-label="Share prices">
+      <span class="ticker-label mono">MARKETS</span>
+      <div class="ticker-viewport"><div class="ticker-track" id="quoteTicker"></div></div>
+    </div>
+    <div id="notice" class="notice mono" hidden></div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <p class="loading mono">Loading market data…</p>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="footer-rule"></div>
+    <p>This supplement is kept separately from the main paper: its own sources, its own data files, and no shared stories. Prices are end-of-day or delayed, for information only, and are not investment advice.</p>
+    <p class="mono"><a href="index.html">The Silicon Ledger</a> · <a href="#biz-sources">Business sources</a></p>
+  </footer>
+
+  <div id="tip" class="viz-tip" role="tooltip" hidden></div>
+  <script type="module" src="assets/js/business.js"></script>
+</body>
+</html>

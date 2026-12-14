@@ -1,0 +1,4 @@
+{
+  "notes": "LinkedIn offers no public feed or API for reading company posts, and automated scraping breaks its terms. Pin posts here by hand (or with the 'Pin a post' box on the page, which saves only in your browser). Each entry: url (required), company, note, date (YYYY-MM-DD).",
+  "posts": []
+}

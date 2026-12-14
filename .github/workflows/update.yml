@@ -1,0 +1,78 @@
+name: Collect and publish
+
+# Every 3 hours: refresh the main paper and the separate Business page, commit the data, deploy to Pages.
+# Also deploys (without collecting) whenever code is pushed to main.
+on:
+  schedule:
+    - cron: "7 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: collect-and-publish
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Collect the paper
+        id: paper
+        continue-on-error: true
+        run: python scripts/collect.py
+
+      - name: Collect Business & Markets (separate data)
+        id: business
+        continue-on-error: true
+        run: python scripts/collect_business.py
+
+      - name: Commit data
+        run: |
+          git config user.name "silicon-ledger-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/feed.json data/business/feed.json data/business/markets.json
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git commit -m "data: update $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 5
+          done
+
+      - name: Report collector failures
+        if: steps.paper.outcome == 'failure' || steps.business.outcome == 'failure'
+        run: |
+          echo "::warning::paper=${{ steps.paper.outcome }} business=${{ steps.business.outcome }}"
+
+  deploy:
+    needs: collect
+    if: always() && (needs.collect.result == 'success' || needs.collect.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

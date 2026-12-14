@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Silicon Ledger</title>
+  <meta name="description" content="A daily digest of semiconductor, computer architecture and electronics news, papers and analysis.">
+  <link rel="icon" href="assets/img/wafer.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('sl.theme'));
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'litho' : 'paper';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="utility wrap">
+      <span id="dateline" class="mono"></span>
+      <span id="edition" class="mono edition"></span>
+      <div class="util-right">
+        <span id="updated" class="mono"></span>
+        <button id="themeToggle" class="ghost mono" type="button" aria-label="Switch colour theme">
+          <span aria-hidden="true">◐</span> <span id="themeName">Litho</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nameplate wrap">
+      <a href="#/" class="nameplate-link" aria-label="The Silicon Ledger, front page">
+        <svg class="wafer" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><clipPath id="waferClip"><circle cx="50" cy="50" r="43"/></clipPath></defs>
+          <circle class="wafer-disc" cx="50" cy="50" r="46"/>
+          <g clip-path="url(#waferClip)" class="wafer-dies" id="waferDies"></g>
+          <path class="wafer-notch" d="M45.5 97.5 L50 91 L54.5 97.5 Z"/>
+        </svg>
+        <h1 class="title">The Silicon Ledger</h1>
+      </a>
+      <p class="motto">Dispatches from the fab, the core &amp; the circuit board</p>
+    </div>
+
+    <nav class="sections wrap" aria-label="Sections">
+      <div class="section-links" id="sectionLinks"></div>
+      <form class="search" role="search" onsubmit="return false">
+        <label for="q" class="sr-only">Search headlines</label>
+        <input id="q" type="search" placeholder="Search the ledger…" autocomplete="off">
+      </form>
+    </nav>
+
+    <div class="ticker" aria-label="Latest headlines">
+      <span class="ticker-label mono">LATEST</span>
+      <div class="ticker-viewport"><div class="ticker-track" id="ticker"></div></div>
+    </div>
+    <div id="notice" class="notice mono" hidden></div>
+  </header>
+
+  <div class="filters wrap" id="filters" aria-label="Filters"></div>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <p class="loading mono">Loading the press…</p>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="footer-rule"></div>
+    <p>The Silicon Ledger is an automated digest. Headlines and short excerpts belong to their publishers and link to the original stories.</p>
+    <p class="mono"><a href="#/sources">Sources desk</a> · <a id="repoLink" href="#/sources">Add a source</a> · Hosted on GitHub Pages</p>
+  </footer>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

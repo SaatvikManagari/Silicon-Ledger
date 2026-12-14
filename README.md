@@ -1,0 +1,75 @@
+# The Silicon Ledger
+
+A newspaper-style digest of semiconductor, computer-architecture and electronics news, papers and analysis. Sources include company newsrooms (NVIDIA, AMD, Intel, IBM, Arm, Samsung, SK hynix…), the trade press, independent analysts, arXiv, IEEE/ACM journals and open-access journals.
+
+It is a plain static site with no build step, so it runs on **GitHub Pages** as is.
+
+There are two separate editions:
+
+- **The paper** (`index.html`): technology news, analysis, startups, papers and journals. Business stories (stocks, earnings, deals, funding, investment) are filtered out of it on purpose.
+- **Business & Markets** (`business.html`): deals and acquisitions, funding and IPOs, earnings, fab investment, a markets wire, and market data with charts for 34 chip companies. It has its own sources, data files and script, and shares no stories with the paper. Only a link connects the two.
+
+```
+index.html              page shell (masthead, nav, ticker)
+assets/css/style.css    "newsprint" and "litho" (dark) themes
+assets/js/app.js        rendering, filters, Sources Desk, add-source form
+assets/img/wafer.svg    favicon
+data/sources.json       source registry + keyword taxonomy (edit this to add/remove sources)
+data/feed.json          collected items (currently a one-time preview snapshot)
+data/linkedin.json      LinkedIn posts pinned by hand
+business.html           Business & Markets supplement (separate edition)
+assets/js/business.js   its rendering and charts (self-contained)
+assets/css/business.css its styles and validated chart palette
+data/business/          its own sources.json, feed.json and markets.json
+SOURCES_REVIEW.md       the proposed source list, for review
+.nojekyll               tells GitHub Pages to serve files as is
+```
+
+## Preview locally
+
+The page loads JSON with `fetch`, so it must be served over HTTP. Opening `index.html` straight from disk will not work.
+
+```powershell
+python -m http.server 8417
+```
+
+Then open http://localhost:8417.
+
+## Live site and automation
+
+- Repository: https://github.com/SaatvikManagari/Silicon-Ledger
+- Site: https://saatvikmanagari.github.io/Silicon-Ledger/
+
+`.github/workflows/update.yml` runs **every 3 hours** (and on demand from the Actions tab):
+
+1. `scripts/collect.py` refreshes the paper (`data/feed.json`).
+2. `scripts/collect_business.py` refreshes the Business page (`data/business/feed.json` and `markets.json`). It reads only the business registry.
+3. Changed data is committed, and the site is deployed to GitHub Pages.
+
+Each collector merges with the previous data. Stories stay for a set time instead of vanishing when a feed rolls over, and a source that fails keeps its last good items. Its error shows on the Sources Desk. Pushing code to `main` also redeploys the site.
+
+Pages must be set to **Settings → Pages → Source: GitHub Actions**. The setup already did this.
+
+To run a collector by hand: `python scripts/collect.py` or `python scripts/collect_business.py` (Python 3.10+, no packages needed).
+
+## Adding sources
+
+- **On the site:** open **Sources Desk → Add a source**. The source appears at once, but is saved only in your browser. Use **Propose on GitHub** to file it as an issue, or **Download sources.json** and commit the file.
+- **In the repository:** add an entry to `data/sources.json`. Fields: `id`, `name`, `category` (`newsroom | wire | analysis | papers | journals | linkedin | reference`), `type` (`rss | openalex | link`), `url`, `feed`, `companies`, `enabled`, and optionally `filter: true` for broad feeds that need keyword filtering.
+
+## LinkedIn
+
+LinkedIn has no public feed or API for reading company posts, and automated scraping breaks its terms. The site does two things instead:
+
+- it links to each company's LinkedIn page;
+- it lets you **pin** a post. Pins made on the page are saved in your browser. Pins added to `data/linkedin.json` are visible to everyone.
+
+## Status
+
+- [x] Site layout, filters, section pages, Sources Desk, add-source form, light/dark themes
+- [x] Source list drafted and tested (see `SOURCES_REVIEW.md`)
+- [x] Startup Watch and Startup Atlas (48 startups), plus global outlets
+- [x] Separate Business & Markets page: deals, funding, earnings, investment, market charts
+- [x] Sources approved (2026-12-14)
+- [x] Automatic collection every 3 hours on GitHub Actions, with the paper and business collected separately
+- [x] Market-data provider: Yahoo Finance chart endpoint (no key). It is unofficial, so the collector keeps the last good `markets.json` if a fetch fails

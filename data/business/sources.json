@@ -1,0 +1,581 @@
+{
+  "version": 1,
+  "notes": "Business & Markets edition. This registry, its feed (data/business/feed.json) and its market data (data/business/markets.json) are kept completely separate from the main paper. Nothing here appears on the main pages, and main-paper sources are never read here.",
+  "sections": {
+    "deals": {
+      "label": "Deals & Acquisitions",
+      "short": "Deals",
+      "block": "M1"
+    },
+    "funding": {
+      "label": "Funding & IPOs",
+      "short": "Funding",
+      "block": "M2"
+    },
+    "earnings": {
+      "label": "Earnings & Analysts",
+      "short": "Earnings",
+      "block": "M3"
+    },
+    "investment": {
+      "label": "Fabs, Capex & Policy Money",
+      "short": "Investment",
+      "block": "M4"
+    },
+    "markets": {
+      "label": "Markets Wire",
+      "short": "Wire",
+      "block": "M5"
+    }
+  },
+  "classify": {
+    "matching": "Same rules as the main paper: whole words with optional plural, trailing * = prefix. Sections are tried in order deals → funding → earnings → investment; anything else goes to markets.",
+    "deals": [
+      "acqui*",
+      "merger*",
+      "merge",
+      "buyout",
+      "takeover",
+      "to buy",
+      "buys",
+      "divest*",
+      "spin-off",
+      "spinoff",
+      "sells unit",
+      "stake",
+      "joint venture",
+      "antitrust",
+      "samr",
+      "deal"
+    ],
+    "funding": [
+      "raise*",
+      "funding",
+      "series a",
+      "series b",
+      "series c",
+      "series d",
+      "series e",
+      "seed",
+      "venture",
+      "valuation",
+      "valued at",
+      "ipo",
+      "goes public",
+      "listing",
+      "spac",
+      "unicorn"
+    ],
+    "earnings": [
+      "earnings",
+      "results",
+      "quarter*",
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "guidance",
+      "outlook",
+      "forecast*",
+      "revenue*",
+      "profit*",
+      "price target",
+      "upgrade*",
+      "downgrade*",
+      "analyst*",
+      "estimates",
+      "eps",
+      "margin*"
+    ],
+    "investment": [
+      "invest*",
+      "capex",
+      "fab",
+      "fabs",
+      "plant",
+      "factory",
+      "subsid*",
+      "chips act",
+      "grant*",
+      "expansion",
+      "capacity",
+      "greenfield"
+    ]
+  },
+  "relevance": [
+    "semiconductor*",
+    "chip*",
+    "chipmaker*",
+    "foundry",
+    "foundries",
+    "wafer*",
+    "fab",
+    "fabs",
+    "gpu",
+    "cpu",
+    "memory",
+    "dram",
+    "hbm",
+    "nand",
+    "lithography",
+    "euv",
+    "nvidia",
+    "amd",
+    "intel",
+    "tsmc",
+    "samsung",
+    "sk hynix",
+    "micron",
+    "broadcom",
+    "qualcomm",
+    "arm",
+    "asml",
+    "applied materials",
+    "lam research",
+    "kla",
+    "marvell",
+    "mediatek",
+    "infineon",
+    "nxp",
+    "synopsys",
+    "cadence",
+    "globalfoundries",
+    "smic",
+    "cerebras",
+    "groq",
+    "tenstorrent",
+    "rapidus"
+  ],
+  "sources": [
+    {
+      "id": "gn-mna",
+      "name": "Semiconductor M&A (news search)",
+      "section": "deals",
+      "type": "rss",
+      "url": "https://news.google.com",
+      "feed": "https://news.google.com/rss/search?q=semiconductor%20%28acquisition%20OR%20acquire%20OR%20merger%20OR%20takeover%29%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "enabled": true,
+      "status": "aggregator"
+    },
+    {
+      "id": "gn-funding",
+      "name": "Chip startup funding (news search)",
+      "section": "funding",
+      "type": "rss",
+      "url": "https://news.google.com",
+      "feed": "https://news.google.com/rss/search?q=%28chip%20OR%20semiconductor%29%20startup%20%28raises%20OR%20funding%20OR%20%22Series%20A%22%20OR%20%22Series%20B%22%20OR%20%22Series%20C%22%20OR%20%22Series%20D%22%29%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "enabled": true,
+      "status": "aggregator"
+    },
+    {
+      "id": "gn-ipo",
+      "name": "Semiconductor IPOs (news search)",
+      "section": "funding",
+      "type": "rss",
+      "url": "https://news.google.com",
+      "feed": "https://news.google.com/rss/search?q=%28chip%20OR%20semiconductor%29%20IPO%20when%3A14d&hl=en-US&gl=US&ceid=US%3Aen",
+      "enabled": true,
+      "status": "aggregator"
+    },
+    {
+      "id": "gn-earnings",
+      "name": "Semiconductor earnings (news search)",
+      "section": "earnings",
+      "type": "rss",
+      "url": "https://news.google.com",
+      "feed": "https://news.google.com/rss/search?q=semiconductor%20earnings%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "enabled": true,
+      "status": "aggregator"
+    },
+    {
+      "id": "gn-fabinvest",
+      "name": "Fab & capex investment (news search)",
+      "section": "investment",
+      "type": "rss",
+      "url": "https://news.google.com",
+      "feed": "https://news.google.com/rss/search?q=%28fab%20OR%20foundry%20OR%20%22chip%20plant%22%29%20investment%20billion%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "enabled": true,
+      "status": "aggregator"
+    },
+    {
+      "id": "gn-majors-biz",
+      "name": "Major outlets, business (Reuters, Bloomberg, FT, WSJ, Nikkei)",
+      "section": null,
+      "type": "rss",
+      "url": "https://news.google.com",
+      "feed": "https://news.google.com/rss/search?q=%28chipmaker%20OR%20semiconductor%29%20%28site%3Areuters.com%20OR%20site%3Abloomberg.com%20OR%20site%3Aft.com%20OR%20site%3Awsj.com%20OR%20site%3Aasia.nikkei.com%29%20when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
+      "enabled": true,
+      "status": "aggregator",
+      "note": "These outlets have no usable public feed, so this is a Google News search restricted to their sites."
+    },
+    {
+      "id": "gn-sia-sales",
+      "name": "Global chip sales (SIA / WSTS reports, news search)",
+      "section": "markets",
+      "type": "rss",
+      "url": "https://www.semiconductors.org",
+      "feed": "https://news.google.com/rss/search?q=%22Semiconductor%20Industry%20Association%22%20OR%20WSTS%20sales%20when%3A30d&hl=en-US&gl=US&ceid=US%3Aen",
+      "enabled": true,
+      "status": "aggregator",
+      "note": "SIA's own feed blocks automated readers. Its monthly global sales figures reach the news within a day."
+    },
+    {
+      "id": "seekingalpha-semis",
+      "name": "Seeking Alpha · Semiconductors",
+      "section": null,
+      "type": "rss",
+      "url": "https://seekingalpha.com/market-news/semiconductors",
+      "feed": "https://seekingalpha.com/tag/semiconductors.xml",
+      "enabled": true,
+      "status": "verified-feed",
+      "filter": true
+    },
+    {
+      "id": "yahoo-tickers",
+      "name": "Yahoo Finance · ticker headlines",
+      "section": null,
+      "type": "rss",
+      "url": "https://finance.yahoo.com",
+      "feed": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=NVDA,AMD,INTC,TSM,AVGO,QCOM,MU,ASML,ARM,MRVL&region=US&lang=en-US",
+      "enabled": true,
+      "status": "verified-feed",
+      "filter": true
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC · Technology",
+      "section": null,
+      "type": "rss",
+      "url": "https://www.cnbc.com/technology/",
+      "feed": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+      "enabled": true,
+      "status": "verified-feed",
+      "filter": true
+    },
+    {
+      "id": "ft-tech",
+      "name": "Financial Times · Technology",
+      "section": null,
+      "type": "rss",
+      "url": "https://www.ft.com/technology",
+      "feed": "https://www.ft.com/technology?format=rss",
+      "enabled": true,
+      "status": "verified-feed",
+      "filter": true,
+      "note": "Paywalled."
+    },
+    {
+      "id": "crunchbase",
+      "name": "Crunchbase News",
+      "section": null,
+      "type": "rss",
+      "url": "https://news.crunchbase.com",
+      "feed": "https://news.crunchbase.com/feed/",
+      "enabled": true,
+      "status": "verified-feed",
+      "filter": true
+    },
+    {
+      "id": "marketwatch",
+      "name": "MarketWatch · Top stories",
+      "section": null,
+      "type": "rss",
+      "url": "https://www.marketwatch.com",
+      "feed": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "enabled": true,
+      "status": "verified-feed",
+      "filter": true
+    },
+    {
+      "id": "investing-stocks",
+      "name": "Investing.com · Stock market news",
+      "section": null,
+      "type": "rss",
+      "url": "https://www.investing.com/news/stock-market-news",
+      "feed": "https://www.investing.com/rss/news_25.rss",
+      "enabled": true,
+      "status": "verified-feed",
+      "filter": true
+    },
+    {
+      "id": "trendforce",
+      "name": "TrendForce News (market research)",
+      "section": "markets",
+      "type": "rss",
+      "url": "https://www.trendforce.com/news/",
+      "feed": "https://www.trendforce.com/news/feed/",
+      "enabled": false,
+      "status": "verified-feed",
+      "note": "Price and market-share research. The feed stopped updating in July 2026, so it is off."
+    },
+    {
+      "id": "ref-sia",
+      "name": "SIA (global sales data)",
+      "section": "reference",
+      "type": "link",
+      "url": "https://www.semiconductors.org/resources/",
+      "enabled": true,
+      "status": "blocked"
+    },
+    {
+      "id": "ref-wsts",
+      "name": "WSTS (market forecasts)",
+      "section": "reference",
+      "type": "link",
+      "url": "https://www.wsts.org",
+      "enabled": true,
+      "status": "link-only"
+    },
+    {
+      "id": "ref-semi",
+      "name": "SEMI (equipment & fab data)",
+      "section": "reference",
+      "type": "link",
+      "url": "https://www.semi.org/en/news-resources/press",
+      "enabled": true,
+      "status": "blocked"
+    },
+    {
+      "id": "ref-sox",
+      "name": "PHLX Semiconductor Index (SOX)",
+      "section": "reference",
+      "type": "link",
+      "url": "https://www.nasdaq.com/market-activity/index/sox",
+      "enabled": true,
+      "status": "link-only"
+    },
+    {
+      "id": "ref-edgar",
+      "name": "SEC EDGAR filings (8-K, 10-Q)",
+      "section": "reference",
+      "type": "link",
+      "url": "https://www.sec.gov/edgar/search/",
+      "enabled": true,
+      "status": "link-only"
+    }
+  ],
+  "markets": {
+    "provider": "yahoo-chart",
+    "providerNote": "Prices come from Yahoo Finance's public chart endpoint (chosen: no API key needed). It is unofficial and may change without notice. If it breaks, the market board keeps the last good data and a keyed provider can replace it.",
+    "benchmarks": [
+      {
+        "symbol": "^SOX",
+        "name": "PHLX Semiconductor Index"
+      },
+      {
+        "symbol": "SMH",
+        "name": "VanEck Semiconductor ETF"
+      },
+      {
+        "symbol": "^GSPC",
+        "name": "S&P 500"
+      }
+    ],
+    "companies": [
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "segment": "Fabless",
+        "country": "US"
+      },
+      {
+        "symbol": "AMD",
+        "name": "AMD",
+        "segment": "Fabless",
+        "country": "US"
+      },
+      {
+        "symbol": "AVGO",
+        "name": "Broadcom",
+        "segment": "Fabless",
+        "country": "US"
+      },
+      {
+        "symbol": "QCOM",
+        "name": "Qualcomm",
+        "segment": "Fabless",
+        "country": "US"
+      },
+      {
+        "symbol": "MRVL",
+        "name": "Marvell",
+        "segment": "Fabless",
+        "country": "US"
+      },
+      {
+        "symbol": "ARM",
+        "name": "Arm Holdings",
+        "segment": "IP & EDA",
+        "country": "UK"
+      },
+      {
+        "symbol": "2454.TW",
+        "name": "MediaTek",
+        "segment": "Fabless",
+        "country": "Taiwan"
+      },
+      {
+        "symbol": "TSM",
+        "name": "TSMC (ADR)",
+        "segment": "Foundry",
+        "country": "Taiwan"
+      },
+      {
+        "symbol": "GFS",
+        "name": "GlobalFoundries",
+        "segment": "Foundry",
+        "country": "US"
+      },
+      {
+        "symbol": "UMC",
+        "name": "UMC (ADR)",
+        "segment": "Foundry",
+        "country": "Taiwan"
+      },
+      {
+        "symbol": "0981.HK",
+        "name": "SMIC",
+        "segment": "Foundry",
+        "country": "China"
+      },
+      {
+        "symbol": "INTC",
+        "name": "Intel",
+        "segment": "IDM",
+        "country": "US"
+      },
+      {
+        "symbol": "005930.KS",
+        "name": "Samsung Electronics",
+        "segment": "IDM",
+        "country": "South Korea"
+      },
+      {
+        "symbol": "TXN",
+        "name": "Texas Instruments",
+        "segment": "Analog & Power",
+        "country": "US"
+      },
+      {
+        "symbol": "ADI",
+        "name": "Analog Devices",
+        "segment": "Analog & Power",
+        "country": "US"
+      },
+      {
+        "symbol": "NXPI",
+        "name": "NXP",
+        "segment": "Analog & Power",
+        "country": "Netherlands"
+      },
+      {
+        "symbol": "ON",
+        "name": "onsemi",
+        "segment": "Analog & Power",
+        "country": "US"
+      },
+      {
+        "symbol": "MCHP",
+        "name": "Microchip",
+        "segment": "Analog & Power",
+        "country": "US"
+      },
+      {
+        "symbol": "STM",
+        "name": "STMicroelectronics",
+        "segment": "Analog & Power",
+        "country": "Switzerland"
+      },
+      {
+        "symbol": "IFX.DE",
+        "name": "Infineon",
+        "segment": "Analog & Power",
+        "country": "Germany"
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron",
+        "segment": "Memory",
+        "country": "US"
+      },
+      {
+        "symbol": "000660.KS",
+        "name": "SK hynix",
+        "segment": "Memory",
+        "country": "South Korea"
+      },
+      {
+        "symbol": "SNDK",
+        "name": "SanDisk",
+        "segment": "Memory",
+        "country": "US"
+      },
+      {
+        "symbol": "285A.T",
+        "name": "Kioxia",
+        "segment": "Memory",
+        "country": "Japan"
+      },
+      {
+        "symbol": "ASML",
+        "name": "ASML",
+        "segment": "Equipment",
+        "country": "Netherlands"
+      },
+      {
+        "symbol": "AMAT",
+        "name": "Applied Materials",
+        "segment": "Equipment",
+        "country": "US"
+      },
+      {
+        "symbol": "LRCX",
+        "name": "Lam Research",
+        "segment": "Equipment",
+        "country": "US"
+      },
+      {
+        "symbol": "KLAC",
+        "name": "KLA",
+        "segment": "Equipment",
+        "country": "US"
+      },
+      {
+        "symbol": "8035.T",
+        "name": "Tokyo Electron",
+        "segment": "Equipment",
+        "country": "Japan"
+      },
+      {
+        "symbol": "SNPS",
+        "name": "Synopsys",
+        "segment": "IP & EDA",
+        "country": "US"
+      },
+      {
+        "symbol": "CDNS",
+        "name": "Cadence",
+        "segment": "IP & EDA",
+        "country": "US"
+      },
+      {
+        "symbol": "ALAB",
+        "name": "Astera Labs",
+        "segment": "Connectivity",
+        "country": "US"
+      },
+      {
+        "symbol": "CRDO",
+        "name": "Credo",
+        "segment": "Connectivity",
+        "country": "US"
+      },
+      {
+        "symbol": "IBM",
+        "name": "IBM",
+        "segment": "Systems",
+        "country": "US"
+      }
+    ]
+  }
+}
