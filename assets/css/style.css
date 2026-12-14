@@ -83,6 +83,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 4px 11px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
 }
 .ghost:hover { border-color: var(--ink); }
+a.ghost { text-decoration: none; white-space: nowrap; }
+.refresh[disabled] { opacity: 0.6; cursor: progress; }
+.refresh .spin { display: inline-block; }
+.refresh[data-busy] .spin, #collectNow[data-busy]::before { animation: spin 0.9s linear infinite; }
+#collectNow[data-busy] { border-color: var(--accent); color: var(--accent); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.notice button.linkish { background: none; border: 0; padding: 0; margin-left: 6px; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; text-transform: uppercase; letter-spacing: inherit; }
 
 .nameplate {
   text-align: center;
@@ -391,6 +398,8 @@ svg.die { width: 100%; height: auto; display: block; }
 @media (max-width: 760px) {
   .wrap { padding: 0 16px; }
   .utility .edition { display: none; }
+  .util-right { gap: 8px; }
+  .refresh-label, #collectNow { display: none !important; }
   .sections { flex-direction: column; align-items: stretch; }
   .section-links { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
   .search input { width: 100%; }

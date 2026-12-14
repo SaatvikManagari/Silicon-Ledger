@@ -1,4 +1,7 @@
 {
+  "site": {
+    "repo": "SaatvikManagari/Silicon-Ledger"
+  },
   "version": 1,
   "notes": "Business & Markets edition. This registry, its feed (data/business/feed.json) and its market data (data/business/markets.json) are kept completely separate from the main paper. Nothing here appears on the main pages, and main-paper sources are never read here.",
   "sections": {

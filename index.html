@@ -29,7 +29,11 @@
       <span id="dateline" class="mono"></span>
       <span id="edition" class="mono edition"></span>
       <div class="util-right">
-        <span id="updated" class="mono"></span>
+        <span id="updated" class="mono" role="status" aria-live="polite"></span>
+        <button id="refreshBtn" class="ghost mono refresh" type="button" title="Load the latest published edition">
+          <span class="spin" aria-hidden="true">↻</span> <span class="refresh-label">Refresh</span>
+        </button>
+        <a id="collectNow" class="ghost mono" hidden target="_blank" rel="noopener" title="Repository owner: run the collector now on GitHub. This page loads the new edition automatically when it is published.">Collect now ↗</a>
         <button id="themeToggle" class="ghost mono" type="button" aria-label="Switch colour theme">
           <span aria-hidden="true">◐</span> <span id="themeName">Litho</span>
         </button>

@@ -231,11 +231,8 @@ function renderChrome() {
   $('#dateline').textContent = d.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
   const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
   $('#edition').textContent = `Vol. ${roman(d.getFullYear() - 2019)} · No. ${doy}`;
-  const gen = state.feed.generated ? new Date(state.feed.generated) : null;
-  $('#updated').textContent = gen ? `${state.feed.snapshot ? 'Snapshot' : 'Updated'} ${ago(gen.toISOString())}` : '';
-  if (gen) $('#updated').title = gen.toString();
+  showUpdated();
 
-  const total = state.feed.items.length;
   const counts = {};
   state.feed.items.forEach((i) => { counts[i.category] = (counts[i.category] || 0) + 1; });
   $('#sectionLinks').innerHTML = [
@@ -250,11 +247,7 @@ function renderChrome() {
   $('#ticker').innerHTML = one + one;
   $('#ticker').style.setProperty('--ticker-dur', `${Math.max(60, tick.length * 9)}s`);
 
-  const n = $('#notice');
-  if (state.feed.snapshot) {
-    n.hidden = false;
-    n.innerHTML = `<b>Preview edition</b> · ${total} headlines from a one-time snapshot taken ${esc(gen ? gen.toLocaleString() : '')} · Automatic collection on GitHub Actions comes next`;
-  } else n.hidden = true;
+  renderNotice();
   updateThemeLabel();
 }
 
@@ -668,6 +661,106 @@ function download(name, text, type) {
 }
 function indexSources() { srcIndex = new Map(allSources().map((s) => [s.id, s])); }
 
+/* ---------- refresh ----------
+   ↻ Refresh       reloads the latest published edition now.
+   Collect now ↗   opens the GitHub Actions workflow so the owner can run the collector immediately;
+                   this page then watches for the new edition and loads it when it is deployed.
+   Background      every 5 minutes (and when the tab regains focus) the page checks for a newer edition,
+                   e.g. from the 3-hourly run, and offers to load it. */
+const CHECK_EVERY = 5 * 60e3, WATCH_EVERY = 30e3, WATCH_FOR = 15 * 60e3;
+let statusTimer, watchTimer;
+
+function showUpdated() {
+  const el = $('#updated'), gen = state.feed?.generated;
+  el.textContent = gen ? `${state.feed.snapshot ? 'Snapshot' : 'Updated'} ${ago(gen)}` : '';
+  el.title = gen ? `Edition collected ${new Date(gen).toString()}` : '';
+}
+function flashStatus(msg, ms = 5000) {
+  clearTimeout(statusTimer);
+  $('#updated').textContent = msg;
+  statusTimer = setTimeout(showUpdated, ms);
+}
+function renderNotice() {
+  const n = $('#notice');
+  if (state.pendingFeed) {
+    n.hidden = false;
+    n.innerHTML = `<b>New edition available</b> · collected ${esc(ago(state.pendingFeed.generated))}<button type="button" class="linkish" data-load-edition>Load it</button>`;
+  } else if (state.feed.snapshot) {
+    n.hidden = false;
+    n.innerHTML = `<b>Preview edition</b> · ${state.feed.items.length} headlines from a one-time snapshot`;
+  } else n.hidden = true;
+}
+async function fetchLatestFeed() {
+  // query string bypasses the Pages CDN cache (max-age 10 min)
+  const r = await fetch(`data/feed.json?t=${Date.now()}`, { cache: 'no-store' });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+const isNewer = (f) => !!f?.generated && (!state.feed.generated || new Date(f.generated) > new Date(state.feed.generated));
+function applyFeed(feed) {
+  feed.items = (feed.items || []).filter((i) => i && i.title && i.url);
+  state.feed = feed; state.pendingFeed = null;
+  renderChrome(); renderNavState(); renderFilters(); renderMain();
+}
+async function manualRefresh() {
+  const btn = $('#refreshBtn');
+  if (btn.disabled) return;
+  btn.disabled = true; btn.dataset.busy = '';
+  flashStatus('Checking…', 60e3);
+  try {
+    const f = await fetchLatestFeed();
+    if (isNewer(f)) { applyFeed(f); flashStatus('New edition loaded'); }
+    else { state.pendingFeed = null; renderNotice(); renderMain(); flashStatus(`Up to date · ${ago(state.feed.generated)}`); }
+  } catch {
+    flashStatus('Could not reach the site. Try again.');
+  } finally {
+    btn.disabled = false; delete btn.dataset.busy;
+  }
+}
+async function backgroundCheck() {
+  if (document.hidden || state.pendingFeed) return;
+  try {
+    const f = await fetchLatestFeed();
+    if (isNewer(f)) { state.pendingFeed = f; renderNotice(); }
+    else showUpdated();
+  } catch { /* offline: try again later */ }
+}
+function watchForNewEdition() {
+  clearInterval(watchTimer);
+  const started = Date.now(), link = $('#collectNow');
+  link.dataset.busy = '';
+  flashStatus('Waiting for the new edition (about 3–5 min)…', WATCH_FOR);
+  watchTimer = setInterval(async () => {
+    try {
+      const f = await fetchLatestFeed();
+      if (isNewer(f)) {
+        clearInterval(watchTimer); delete link.dataset.busy;
+        applyFeed(f); flashStatus('Fresh stories loaded');
+        return;
+      }
+    } catch { /* keep waiting */ }
+    if (Date.now() - started > WATCH_FOR) {
+      clearInterval(watchTimer); delete link.dataset.busy;
+      flashStatus('No new edition yet. Check the Actions run.', 8000);
+    }
+  }, WATCH_EVERY);
+}
+function setupRefresh() {
+  $('#refreshBtn').addEventListener('click', manualRefresh);
+  const repo = repoSlug(), link = $('#collectNow');
+  if (repo) {
+    link.href = `https://github.com/${repo}/actions/workflows/update.yml`;
+    link.hidden = false;
+    link.addEventListener('click', watchForNewEdition);
+  }
+  setInterval(backgroundCheck, CHECK_EVERY);
+  setInterval(showUpdated, 60e3); // keep "Updated Xm ago" honest
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) backgroundCheck(); });
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-load-edition]') && state.pendingFeed) { applyFeed(state.pendingFeed); flashStatus('New edition loaded'); }
+});
+
 /* ---------- boot ---------- */
 async function getJSON(path, fallback) {
   try {
@@ -694,6 +787,7 @@ async function getJSON(path, fallback) {
     renderChrome();
     window.addEventListener('hashchange', onRoute);
     onRoute();
+    setupRefresh();
   } catch (err) {
     $('#main').innerHTML = `<p class="loading">Could not load the data files (${esc(err.message)}). If you opened index.html straight from disk, serve the folder instead: <code>python -m http.server</code>.</p>`;
   }

@@ -384,16 +384,12 @@ function render() {
 
 function renderChrome() {
   $('#dateline').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-  $('#updated').textContent = state.feed.generated ? `${state.feed.snapshot ? 'Snapshot' : 'Updated'} ${ago(state.feed.generated)}` : '';
+  showUpdated();
   const lastDay = Math.max(...state.mk.companies.map((s) => s.d[s.d.length - 1]));
   const one = state.mk.companies.map((c) => { const st = stats(c, lastDay); return `<span class="q"><b>${esc(c.symbol)}</b>${money(st.last, c.currency)} ${glyph(st.d1)}${pct(st.d1)}</span>`; }).join('<span class="sep">◆</span>');
   $('#quoteTicker').innerHTML = one + '<span class="sep">◆</span>' + one;
   $('#quoteTicker').style.setProperty('--ticker-dur', `${state.mk.companies.length * 5}s`);
-  const n = $('#notice');
-  if (state.feed.snapshot || state.mk.snapshot) {
-    n.hidden = false;
-    n.innerHTML = `<b>Preview edition</b> · one-time snapshot of news and prices · ${esc(state.reg.markets.providerNote)}`;
-  }
+  renderNotice();
   updateThemeLabel();
 }
 function updateThemeLabel() { $('#themeName').textContent = document.documentElement.dataset.theme === 'litho' ? 'Paper' : 'Litho'; }
@@ -430,8 +426,106 @@ document.addEventListener('change', (e) => {
 });
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (state.mk) { drawLines(); drawSegments(); } }, 150); });
 
+/* ---------- refresh ----------
+   Same behaviour as the main paper, but self-contained: it only reads this page's own data files.
+   ↻ Refresh loads the latest published edition; "Collect now ↗" opens the GitHub Actions workflow and
+   then watches for the new edition; every 5 minutes the page checks for a newer edition by itself. */
+const CHECK_EVERY = 5 * 60e3, WATCH_EVERY = 30e3, WATCH_FOR = 15 * 60e3;
+let statusTimer, watchTimer;
+const editionTime = (feed, mk) => [feed?.generated, mk?.generated].filter(Boolean).sort().pop() || null;
+
+function showUpdated() {
+  const el = $('#updated'), gen = editionTime(state.feed, state.mk);
+  el.textContent = gen ? `${state.feed.snapshot ? 'Snapshot' : 'Updated'} ${ago(gen)}` : '';
+  el.title = gen ? `Edition collected ${new Date(gen).toString()}` : '';
+}
+function flashStatus(msg, ms = 5000) {
+  clearTimeout(statusTimer);
+  $('#updated').textContent = msg;
+  statusTimer = setTimeout(showUpdated, ms);
+}
+function renderNotice() {
+  const n = $('#notice');
+  if (state.pending) {
+    n.hidden = false;
+    n.innerHTML = `<b>New edition available</b> · collected ${esc(ago(editionTime(state.pending.feed, state.pending.mk)))}<button type="button" class="linkish" data-load-edition>Load it</button>`;
+  } else if (state.feed.snapshot || state.mk.snapshot) {
+    n.hidden = false;
+    n.innerHTML = `<b>Preview edition</b> · one-time snapshot of news and prices · ${esc(state.reg.markets.providerNote)}`;
+  } else n.hidden = true;
+}
+function repoSlug() {
+  if (state.reg?.site?.repo) return state.reg.site.repo;
+  const m = location.hostname.match(/^([\w-]+)\.github\.io$/i), seg = location.pathname.split('/').filter(Boolean)[0];
+  return m && seg && !seg.includes('.') ? `${m[1]}/${seg}` : '';
+}
+async function fetchLatest() {
+  const t = Date.now(); // query string bypasses the Pages CDN cache
+  const [feed, mk] = await Promise.all([getJSON(`data/business/feed.json?t=${t}`, 'no-store'), getJSON(`data/business/markets.json?t=${t}`, 'no-store')]);
+  return { feed, mk };
+}
+const isNewer = (x) => { const g = editionTime(x.feed, x.mk), cur = editionTime(state.feed, state.mk); return !!g && (!cur || new Date(g) > new Date(cur)); };
+function applyEdition({ feed, mk }) {
+  state.feed = feed; state.mk = mk; state.pending = null;
+  mk.companies = mk.companies.filter((c) => c.c?.length > 1);
+  mk.benchmarks = mk.benchmarks.filter((c) => c.c?.length > 1);
+  const y = window.scrollY;
+  ensurePicked(); renderChrome(); render();
+  window.scrollTo({ top: y });
+}
+async function manualRefresh() {
+  const btn = $('#refreshBtn');
+  if (btn.disabled) return;
+  btn.disabled = true; btn.dataset.busy = '';
+  flashStatus('Checking…', 60e3);
+  try {
+    const x = await fetchLatest();
+    if (isNewer(x)) { applyEdition(x); flashStatus('New edition loaded'); }
+    else { state.pending = null; renderNotice(); flashStatus(`Up to date · ${ago(editionTime(state.feed, state.mk))}`); }
+  } catch {
+    flashStatus('Could not reach the site. Try again.');
+  } finally {
+    btn.disabled = false; delete btn.dataset.busy;
+  }
+}
+async function backgroundCheck() {
+  if (document.hidden || state.pending) return;
+  try {
+    const x = await fetchLatest();
+    if (isNewer(x)) { state.pending = x; renderNotice(); } else showUpdated();
+  } catch { /* offline: try later */ }
+}
+function watchForNewEdition() {
+  clearInterval(watchTimer);
+  const started = Date.now(), link = $('#collectNow');
+  link.dataset.busy = '';
+  flashStatus('Waiting for the new edition (about 3–5 min)…', WATCH_FOR);
+  watchTimer = setInterval(async () => {
+    try {
+      const x = await fetchLatest();
+      if (isNewer(x)) { clearInterval(watchTimer); delete link.dataset.busy; applyEdition(x); flashStatus('Fresh data loaded'); return; }
+    } catch { /* keep waiting */ }
+    if (Date.now() - started > WATCH_FOR) { clearInterval(watchTimer); delete link.dataset.busy; flashStatus('No new edition yet. Check the Actions run.', 8000); }
+  }, WATCH_EVERY);
+}
+function setupRefresh() {
+  $('#refreshBtn').addEventListener('click', manualRefresh);
+  const repo = repoSlug(), link = $('#collectNow');
+  if (repo) {
+    link.href = `https://github.com/${repo}/actions/workflows/update.yml`;
+    link.hidden = false;
+    link.addEventListener('click', watchForNewEdition);
+  }
+  setInterval(backgroundCheck, CHECK_EVERY);
+  setInterval(showUpdated, 60e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) backgroundCheck(); });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-load-edition]') && state.pending) { applyEdition(state.pending); flashStatus('New edition loaded'); }
+  });
+}
+
 /* ---------- boot ---------- */
-async function getJSON(p) { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); }
+async function getJSON(p, cache = 'no-cache') { const r = await fetch(p, { cache }); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); }
 (async () => {
   try {
     const [reg, feed, mk] = await Promise.all([getJSON('data/business/sources.json'), getJSON('data/business/feed.json'), getJSON('data/business/markets.json')]);
@@ -439,6 +533,7 @@ async function getJSON(p) { const r = await fetch(p, { cache: 'no-cache' }); if 
     mk.companies = mk.companies.filter((c) => c.c?.length > 1);
     mk.benchmarks = mk.benchmarks.filter((c) => c.c?.length > 1);
     ensurePicked(); renderChrome(); render();
+    setupRefresh();
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   } catch (err) {
     $('#main').innerHTML = `<p class="loading">Could not load the business data (${esc(err.message)}). Serve the folder over HTTP: <code>python -m http.server</code>.</p>`;
