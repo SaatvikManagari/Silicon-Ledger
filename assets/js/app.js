@@ -26,10 +26,10 @@ const state = {
 const TOPIC_LABELS = { semiconductors: 'Semiconductors', architecture: 'Architecture', electronics: 'Electronics', 'ai-hpc': 'AI & HPC', quantum: 'Quantum' };
 const WINDOWS = { '24h': 864e5, '7d': 7 * 864e5, '30d': 30 * 864e5, all: Infinity };
 const CAT_DESC = {
-  newsroom: 'Press releases and engineering blogs straight from the chipmakers.',
-  wire: 'Trade press and industry reporting on fabs, chips, systems and circuits.',
+  newsroom: 'Engineering blogs and technical announcements straight from the chipmakers.',
+  wire: 'Technical reporting on process technology, chips, systems and circuits. Market, policy and deal news is left out.',
   analysis: 'Long reads, teardown-grade analysis and independent newsletters.',
-  startups: 'Technical news from young chip companies around the world: AI accelerators, photonics, RISC-V, new foundries. Funding rounds are covered on the Business page.',
+  startups: 'Architectures, tape-outs and prototypes from young chip companies around the world. Funding rounds are covered on the Business page.',
   papers: 'Fresh preprints from arXiv, plus the most-cited recent work indexed by OpenAlex.',
   journals: 'Latest tables of contents from IEEE, ACM, Nature and open-access journals.',
   linkedin: 'Company pages worth following, plus posts pinned by hand. LinkedIn offers no public feed.',

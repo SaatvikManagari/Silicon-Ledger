@@ -58,6 +58,14 @@ Pages must be set to **Settings → Pages → Source: GitHub Actions**. The setu
 
 To run a collector by hand: `python scripts/collect.py` or `python scripts/collect_business.py` (Python 3.10+, no packages needed).
 
+## Technical stories only
+
+The main paper carries engineering stories only. `scripts/technical.py` checks every headline against the word lists in `data/sources.json` → `taxonomy.technical`; it drops market, policy, deal, appointment, event and gadget news, and other stories must show real engineering content. Each source has a `gate`: `open` (papers, journals), `trusted` (engineering blogs) or `strict` (everything else, the default). Stored stories are re-checked on every run, so editing the lists also cleans up old stories. News-search rewrites of a story that is already in are dropped. The Business page is not affected.
+
+## How stories are stored
+
+There is no database. Each run writes plain JSON files that are committed to this repository: `data/feed.json` (paper), `data/business/feed.json` and `data/business/markets.json`. A story is stored as its headline, link, source, date, tags and a short excerpt; the full article stays on the publisher's site. Stories expire by age: 14 days for the wire, 21 for preprints, 30 for newsrooms, 120 for analysis and startups, 150 for journals. Older versions of the files remain in the git history.
+
 ## Adding sources
 
 - **On the site:** open **Sources Desk → Add a source**. The source appears at once, but is saved only in your browser. Use **Propose on GitHub** to file it as an issue, or **Download sources.json** and commit the file.

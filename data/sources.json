@@ -273,7 +273,6 @@
       "revenue*",
       "profit*",
       "guidance",
-      "acqui*",
       "merger*",
       "buyout",
       "takeover",
@@ -287,7 +286,6 @@
       "series e",
       "seed round",
       "investor*",
-      "invest*",
       "ipo",
       "valuation",
       "market cap",
@@ -307,8 +305,611 @@
       "deals",
       "to sell",
       "sells",
-      "sale of"
-    ]
+      "sale of",
+      "invests",
+      "invested",
+      "investing",
+      "investment",
+      "acquires",
+      "acquired",
+      "acquiring",
+      "to acquire",
+      "acquisition of"
+    ],
+    "technical": {
+      "note": "The main paper carries technical stories only (the owner's choice, 2026-12-19). See scripts/technical.py for how these lists are scored. 'terms' are engineering words; 'reject' drops a headline from any news source; 'rejectStrict' drops it unless the source is an engineering blog; 'soft' words count against a headline. Papers and journals are not gated.",
+      "terms": [
+        "microarchitectur*",
+        "architecture",
+        "instruction set",
+        "isa",
+        "risc-v",
+        "branch predict*",
+        "out-of-order",
+        "pipeline",
+        "cache",
+        "coherence",
+        "coherent",
+        "vector",
+        "simd",
+        "matrix engine",
+        "systolic",
+        "dataflow",
+        "near-memory",
+        "in-memory",
+        "compute-in-memory",
+        "processing-in-memory",
+        "memory controller",
+        "memory bandwidth",
+        "bandwidth",
+        "latency",
+        "throughput",
+        "interconnect",
+        "fabric",
+        "network-on-chip",
+        "noc",
+        "nvlink",
+        "ualink",
+        "cxl",
+        "pcie",
+        "ucie",
+        "die-to-die",
+        "serdes",
+        "pam4",
+        "ethernet",
+        "rdma",
+        "dpu",
+        "npu",
+        "tpu",
+        "xpu",
+        "asic",
+        "fpga",
+        "soc",
+        "mcu",
+        "microcontroller",
+        "mpu",
+        "cgra",
+        "accelerator",
+        "kernel",
+        "compiler",
+        "cuda",
+        "rocm",
+        "quantiz*",
+        "floating-point",
+        "fp8",
+        "fp4",
+        "kv cache",
+        "sparse attention",
+        "speculative decoding",
+        "prefill",
+        "benchmark*",
+        "geekbench",
+        "teardown",
+        "deep dive",
+        "die shot",
+        "hot chips",
+        "iedm",
+        "isscc",
+        "vlsi",
+        "reverse engineer*",
+        "transistor",
+        "nanosheet",
+        "gaa",
+        "gate-all-around",
+        "finfet",
+        "cfet",
+        "ribbonfet",
+        "backside power",
+        "powervia",
+        "euv",
+        "high-na",
+        "lithograph*",
+        "photomask",
+        "pellicle",
+        "photoresist",
+        "etch*",
+        "deposition",
+        "epitaxy",
+        "epitaxial",
+        "regrowth",
+        "ald",
+        "cmp",
+        "metrology",
+        "overlay",
+        "defect",
+        "yield",
+        "process node",
+        "process technology",
+        "sram",
+        "dram",
+        "nand",
+        "hbm*",
+        "lpddr*",
+        "ddr5",
+        "ddr6",
+        "gddr*",
+        "mram",
+        "rram",
+        "reram",
+        "feram",
+        "ferroelectric",
+        "nvm",
+        "flash memory",
+        "3d nand",
+        "hbf",
+        "chiplet",
+        "interposer",
+        "hybrid bonding",
+        "cowos",
+        "emib",
+        "foveros",
+        "soic",
+        "advanced packaging",
+        "panel-level",
+        "glass substrate",
+        "tsv",
+        "through-silicon",
+        "bump",
+        "co-packaged",
+        "cpo",
+        "photonic*",
+        "optical compute",
+        "waveguide",
+        "modulator",
+        "laser",
+        "micro-led",
+        "wavelength",
+        "gan",
+        "sic",
+        "gallium",
+        "silicon carbide",
+        "indium phosphide",
+        "inp",
+        "ldmos",
+        "igbt",
+        "mosfet",
+        "gate driver",
+        "high-electron-mobility",
+        "hemt",
+        "2d material",
+        "graphene",
+        "circuit",
+        "analog",
+        "analogue",
+        "mixed-signal",
+        "adc",
+        "dac",
+        "pll",
+        "oscillator",
+        "amplifier",
+        "op amp",
+        "converter",
+        "rectifier",
+        "regulator",
+        "pmic",
+        "ldo",
+        "inverter",
+        "rf",
+        "mmwave",
+        "transceiver",
+        "antenna",
+        "phased array",
+        "radar",
+        "lidar",
+        "image sensor",
+        "mems",
+        "sensor",
+        "oscilloscope",
+        "signal integrity",
+        "power integrity",
+        "emi",
+        "emc",
+        "pcb",
+        "jtag",
+        "uart",
+        "spi",
+        "i2c",
+        "i3c",
+        "can bus",
+        "usb-c",
+        "firmware",
+        "rtos",
+        "bootloader",
+        "embedded",
+        "bare-metal",
+        "memory protection",
+        "side-channel",
+        "vulnerabilit*",
+        "security flaw",
+        "rowhammer",
+        "eda",
+        "tcad",
+        "rtl",
+        "verilog",
+        "systemverilog",
+        "systemc",
+        "hls",
+        "place and route",
+        "floorplan*",
+        "physical design",
+        "timing closure",
+        "static timing",
+        "formal verification",
+        "verification",
+        "simulation",
+        "spice",
+        "emulation",
+        "testbench",
+        "dft",
+        "design for test",
+        "tapeout",
+        "tape-out",
+        "tapes out",
+        "pdk",
+        "ip core",
+        "axi",
+        "amba",
+        "chi",
+        "digital twin",
+        "multi-physics",
+        "thermal",
+        "cooling",
+        "qubit",
+        "quantum error*",
+        "error correction",
+        "post-quantum",
+        "pqc",
+        "cryogenic",
+        "superconduct*",
+        "neuromorphic",
+        "spiking",
+        "heterogeneous",
+        "overclock*",
+        "clock speed",
+        "tops",
+        "teraflop*",
+        "ray tracing",
+        "shader",
+        "upscaling",
+        "prototype",
+        "demonstrat*",
+        "how it works",
+        "explained",
+        "design guide",
+        "tutorial",
+        "resistor",
+        "capacitor",
+        "inductor",
+        "impedance",
+        "ion implant*",
+        "wide-bandgap",
+        "contamination",
+        "3d ic",
+        "power chip",
+        "radiation test*",
+        "power distribution",
+        "network switch",
+        "network offload*",
+        "power consumption",
+        "atomic clock",
+        "supercomputer",
+        "actuator",
+        "vulkan",
+        "sdk",
+        "quantum processor",
+        "characteriz*",
+        "mocvd"
+      ],
+      "termPatterns": [
+        "\\b\\d+(\\.\\d+)?[ -]?(nm|Å|angstrom)(-class|-capable)?\\b",
+        "\\b(1[048]A|18A-P|A1[046]|N[2-7][A-Z]?)\\b(?= |$|,)",
+        "\\b\\d+(\\.\\d+)?[ -]?(gbps|tbps|gb/s|tb/s|ghz|mhz|khz|kv|nf|tb|kw)\\b",
+        "\\b\\d+-(layer|hi|high|bit|core)\\b"
+      ],
+      "reject": [
+        "ceo",
+        "cfo",
+        "coo",
+        "chief executive",
+        "chief business",
+        "chairman",
+        "executive",
+        "appoints",
+        "appointed",
+        "appointment*",
+        "leadership",
+        "joins board",
+        "board of directors",
+        "non-executive",
+        "president",
+        "names",
+        "hires",
+        "hiring",
+        "talent",
+        "workforce",
+        "layoff*",
+        "job cuts",
+        "jobs",
+        "salary",
+        "career*",
+        "internship",
+        "award*",
+        "honoree",
+        "honor",
+        "honour*",
+        "wins",
+        "winner",
+        "recognition",
+        "recognized",
+        "respected",
+        "gala",
+        "anniversary",
+        "birthday",
+        "of the year",
+        "trump",
+        "biden",
+        "xi",
+        "washington",
+        "white house",
+        "congress",
+        "senate",
+        "lawmaker*",
+        "minister",
+        "ministry",
+        "government",
+        "politic*",
+        "geopolitic*",
+        "export control*",
+        "export curb*",
+        "chip curb*",
+        "curbs",
+        "sanction*",
+        "tariff*",
+        "blacklist*",
+        "entity list",
+        "trade war",
+        "beijing",
+        "sovereign*",
+        "subsid*",
+        "chips act",
+        "lobby*",
+        "lawsuit",
+        "sues",
+        "sued",
+        "court",
+        "infringement",
+        "antitrust",
+        "probe",
+        "smuggl*",
+        "stolen",
+        "spy",
+        "treaty",
+        "national security",
+        "market",
+        "market share",
+        "prices",
+        "pricing",
+        "price hike",
+        "price increase",
+        "price rise",
+        "expensive",
+        "shortage",
+        "supply chain",
+        "supply deal",
+        "supply crunch",
+        "shipments",
+        "sales",
+        "exports",
+        "forecast",
+        "outlook",
+        "capex",
+        "spending",
+        "customers",
+        "contract",
+        "contracts",
+        "contractor",
+        "order book",
+        "orders from",
+        "tax",
+        "financ*",
+        "credit facility",
+        "bank",
+        "loan*",
+        "unicorn*",
+        "kospi",
+        "taiex",
+        "etf",
+        "equity",
+        "competitor*",
+        "rival*",
+        "rivalry",
+        "showdown",
+        "spinoff",
+        "subsidiary",
+        "layoffs",
+        "tco",
+        "plant",
+        "campus",
+        "megafab",
+        "breaks ground",
+        "groundbreaking",
+        "headquarters",
+        "new office",
+        "r&d center",
+        "expands presence",
+        "strengthens its presence",
+        "establishes",
+        "expansion",
+        "capacity gap*",
+        "ecosystem for growth",
+        "webinar*",
+        "ebook",
+        "whitepaper",
+        "newsletter",
+        "subscribe",
+        "register now",
+        "deadline",
+        "submission",
+        "summit",
+        "trade show",
+        "booth",
+        "exhibit*",
+        "agenda",
+        "meetup",
+        "workshop",
+        "hackathon",
+        "podcast",
+        "recap",
+        "poll results",
+        "week in review",
+        "weekly",
+        "blog review",
+        "briefing",
+        "toon",
+        "holiday",
+        "gift",
+        "halloween",
+        "christmas",
+        "giveaway",
+        "partner network",
+        "partner ecosystem",
+        "carbon",
+        "sustainab*",
+        "esg",
+        "volunteer*",
+        "students",
+        "young innovators",
+        "mentoring",
+        "reportedly considering",
+        "temporarily unavailable",
+        "blogdescription",
+        "newsroom is now open",
+        "price",
+        "business",
+        "monopoly",
+        "morgan stanley",
+        "momentum",
+        "quarterly",
+        "to buy",
+        "buys",
+        "procure",
+        "purchase",
+        "purchases",
+        "repeat order",
+        "equipment order",
+        "commitments",
+        "lease",
+        "recruit*",
+        "investor*",
+        "consortium agreement",
+        "vibe coded",
+        "keyboard",
+        "kvm",
+        "prosumer",
+        "cheer"
+      ],
+      "rejectPatterns": [
+        "[$€£¥]\\s?\\d[\\d.,]*\\s?(b|bn|m|mn|k|t|tn|billion|million|trillion)\\b",
+        "\\b\\d[\\d.,]*\\s?(billion|million|trillion)\\b(?![ -]?(transistor|parameter|token|gate|cell|context|qubit|sandbox|atom|point))",
+        "\\b[\\d.]+% (surge|rise|jump|drop|increase)",
+        "[가-힣]{2,}",
+        "^qualcomm snapdragon [\\w ]+ soc$",
+        "\\b(un|0 )confirmed\\b"
+      ],
+      "rejectStrict": [
+        "smartphone",
+        "iphone",
+        "galaxy",
+        "laptop",
+        "notebook",
+        "macbook",
+        "gaming",
+        "gamer*",
+        "game",
+        "xbox",
+        "playstation",
+        "steam",
+        "windows",
+        "microsoft store",
+        "aio",
+        "liquid cooler",
+        "air cooler",
+        "cooler",
+        "chassis",
+        "keyboard",
+        "headset",
+        "monitor",
+        "rgb",
+        "mini pc",
+        "motherboard",
+        "rumor*",
+        "rumour*",
+        "leak*",
+        "retail",
+        "drone",
+        "doorbell",
+        "robotaxi",
+        "elon musk",
+        "jensen",
+        "deepseek",
+        "chatgpt",
+        "gemini",
+        "openai",
+        "anthropic",
+        "interview",
+        "opinion",
+        "buyer*",
+        "strategy",
+        "strategic",
+        "ambition*",
+        "investing",
+        "policy",
+        "talks",
+        "deal",
+        "f1",
+        "fia",
+        "3dmark",
+        "edition",
+        "graphics card"
+      ],
+      "soft": [
+        "partner",
+        "partnership",
+        "partners with",
+        "teams up",
+        "team up",
+        "joins",
+        "selects",
+        "selected",
+        "expands",
+        "agreement",
+        "alliance",
+        "invites",
+        "plans",
+        "says",
+        "bets",
+        "customer",
+        "industry",
+        "ecosystem",
+        "india",
+        "china",
+        "europe",
+        "korea",
+        "japan",
+        "vietnam",
+        "healthcare",
+        "agriculture*",
+        "enterprise",
+        "demand",
+        "economics",
+        "hopes"
+      ],
+      "rejectStrictPatterns": [
+        "[$€£¥]\\s?\\d",
+        "^\\(PR\\)",
+        "benchmarks and specs"
+      ]
+    }
   },
   "sources": [
     {
@@ -321,8 +922,10 @@
       "companies": [
         "NVIDIA"
       ],
-      "enabled": true,
-      "status": "verified-feed"
+      "enabled": false,
+      "status": "verified-feed",
+      "gate": "strict",
+      "note": "Off since 2026-12-19: mostly business, policy or consumer news; the paper now carries technical stories only."
     },
     {
       "id": "nvidia-blog",
@@ -334,8 +937,10 @@
       "companies": [
         "NVIDIA"
       ],
-      "enabled": true,
-      "status": "verified-feed"
+      "enabled": false,
+      "status": "verified-feed",
+      "gate": "strict",
+      "note": "Off since 2026-12-19: mostly business, policy or consumer news; the paper now carries technical stories only."
     },
     {
       "id": "nvidia-dev",
@@ -348,7 +953,8 @@
         "NVIDIA"
       ],
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "amd-press",
@@ -360,8 +966,10 @@
       "companies": [
         "AMD"
       ],
-      "enabled": true,
-      "status": "verified-feed"
+      "enabled": false,
+      "status": "verified-feed",
+      "gate": "strict",
+      "note": "Off since 2026-12-19: mostly business, policy or consumer news; the paper now carries technical stories only."
     },
     {
       "id": "amd-gpuopen",
@@ -374,7 +982,8 @@
         "AMD"
       ],
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "amd-rocm",
@@ -387,7 +996,8 @@
         "AMD"
       ],
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "intel-press",
@@ -401,7 +1011,8 @@
       ],
       "enabled": true,
       "status": "verified-feed",
-      "note": "newsroom.intel.com blocks automated readers (HTTP 403), so this uses Intel's investor-relations feed."
+      "note": "newsroom.intel.com blocks automated readers (HTTP 403), so this uses Intel's investor-relations feed.",
+      "gate": "strict"
     },
     {
       "id": "ibm-research",
@@ -414,7 +1025,8 @@
         "IBM"
       ],
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "ibm-newsroom",
@@ -426,7 +1038,7 @@
       "companies": [
         "IBM"
       ],
-      "enabled": true,
+      "enabled": false,
       "filter": true,
       "filterTopics": [
         "semiconductors",
@@ -434,7 +1046,9 @@
         "electronics",
         "quantum"
       ],
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict",
+      "note": "Off since 2026-12-19: mostly business, policy or consumer news; the paper now carries technical stories only."
     },
     {
       "id": "arm-newsroom",
@@ -447,7 +1061,8 @@
         "Arm"
       ],
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "samsung-newsroom",
@@ -466,7 +1081,8 @@
         "architecture"
       ],
       "status": "verified-feed",
-      "note": "Mostly consumer news, so only semiconductor-related items are kept."
+      "note": "Mostly consumer news, so only semiconductor-related items are kept.",
+      "gate": "strict"
     },
     {
       "id": "skhynix-newsroom",
@@ -479,7 +1095,8 @@
         "SK hynix"
       ],
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "riscv-intl",
@@ -492,7 +1109,8 @@
         "RISC-V"
       ],
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "google-compute",
@@ -506,7 +1124,8 @@
       ],
       "enabled": true,
       "filter": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "gnews-tsmc",
@@ -514,13 +1133,14 @@
       "category": "wire",
       "type": "rss",
       "url": "https://pr.tsmc.com/english/latest-news",
-      "feed": "https://news.google.com/rss/search?q=TSMC%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "feed": "https://news.google.com/rss/search?q=TSMC%20%28IEDM%20OR%20CoWoS%20OR%20SoIC%20OR%20nanosheet%20OR%20%22backside%20power%22%20OR%20%22process%20technology%22%20OR%20%223D%20stacking%22%29%20when%3A14d&hl=en-US&gl=US&ceid=US%3Aen",
       "companies": [
         "TSMC"
       ],
       "enabled": true,
       "status": "aggregator",
-      "note": "TSMC has no public RSS feed. This is a Google News search for TSMC over the last 7 days."
+      "note": "TSMC has no public RSS feed. This is a Google News search for TSMC over the last 7 days.",
+      "gate": "strict"
     },
     {
       "id": "gnews-micron",
@@ -528,13 +1148,14 @@
       "category": "wire",
       "type": "rss",
       "url": "https://investors.micron.com/news-releases",
-      "feed": "https://news.google.com/rss/search?q=Micron%20memory%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "feed": "https://news.google.com/rss/search?q=Micron%20%28HBM4%20OR%20HBM4E%20OR%20LPDDR6%20OR%20GDDR7%20OR%20CXL%20OR%20%223D%20NAND%22%29%20%28bandwidth%20OR%20architecture%20OR%20sampling%20OR%20process%29%20when%3A14d&hl=en-US&gl=US&ceid=US%3Aen",
       "companies": [
         "Micron"
       ],
       "enabled": true,
       "status": "aggregator",
-      "note": "Micron has no public RSS feed. This is a Google News search."
+      "note": "Micron has no public RSS feed. This is a Google News search.",
+      "gate": "strict"
     },
     {
       "id": "gnews-qualcomm",
@@ -542,13 +1163,14 @@
       "category": "wire",
       "type": "rss",
       "url": "https://www.qualcomm.com/news",
-      "feed": "https://news.google.com/rss/search?q=Qualcomm%20chip%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "feed": "https://news.google.com/rss/search?q=Qualcomm%20%28Oryon%20OR%20Hexagon%20OR%20Adreno%20OR%20NPU%20OR%20modem%29%20%28architecture%20OR%20microarchitecture%20OR%20benchmark%29%20when%3A14d&hl=en-US&gl=US&ceid=US%3Aen",
       "companies": [
         "Qualcomm"
       ],
       "enabled": true,
       "status": "aggregator",
-      "note": "Qualcomm has no public RSS feed. This is a Google News search."
+      "note": "Qualcomm has no public RSS feed. This is a Google News search.",
+      "gate": "strict"
     },
     {
       "id": "gnews-asml",
@@ -556,13 +1178,14 @@
       "category": "wire",
       "type": "rss",
       "url": "https://www.asml.com/en/news",
-      "feed": "https://news.google.com/rss/search?q=ASML%20lithography%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "feed": "https://news.google.com/rss/search?q=ASML%20%28%22High%20NA%22%20OR%20%22High-NA%22%20OR%20%22Hyper%20NA%22%20OR%20%22EUV%20source%22%20OR%20patterning%29%20when%3A14d&hl=en-US&gl=US&ceid=US%3Aen",
       "companies": [
         "ASML"
       ],
       "enabled": true,
       "status": "aggregator",
-      "note": "ASML has no public RSS feed. This is a Google News search."
+      "note": "ASML has no public RSS feed. This is a Google News search.",
+      "gate": "strict"
     },
     {
       "id": "semieng",
@@ -572,7 +1195,8 @@
       "url": "https://semiengineering.com",
       "feed": "https://semiengineering.com/feed/",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "eetimes",
@@ -582,7 +1206,8 @@
       "url": "https://www.eetimes.com",
       "feed": "https://www.eetimes.com/feed/",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "spectrum-semi",
@@ -592,7 +1217,8 @@
       "url": "https://spectrum.ieee.org/topic/semiconductors/",
       "feed": "https://spectrum.ieee.org/feeds/topic/semiconductors.rss",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "spectrum-computing",
@@ -603,7 +1229,8 @@
       "feed": "https://spectrum.ieee.org/feeds/topic/computing.rss",
       "enabled": true,
       "filter": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "nextplatform",
@@ -613,7 +1240,8 @@
       "url": "https://www.nextplatform.com",
       "feed": "https://www.nextplatform.com/feed/",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "servethehome",
@@ -623,7 +1251,8 @@
       "url": "https://www.servethehome.com",
       "feed": "https://www.servethehome.com/feed/",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "techpowerup",
@@ -634,7 +1263,8 @@
       "feed": "https://www.techpowerup.com/rss/news",
       "enabled": true,
       "filter": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "tomshardware",
@@ -645,7 +1275,8 @@
       "feed": "https://www.tomshardware.com/feeds/all",
       "enabled": true,
       "filter": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "edn",
@@ -655,7 +1286,8 @@
       "url": "https://www.edn.com",
       "feed": "https://www.edn.com/feed/",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "electronic-design",
@@ -665,7 +1297,8 @@
       "url": "https://www.electronicdesign.com",
       "feed": "https://www.electronicdesign.com/rss.xml",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "electronics-weekly",
@@ -675,7 +1308,8 @@
       "url": "https://www.electronicsweekly.com",
       "feed": "https://www.electronicsweekly.com/feed/",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "eenews-europe",
@@ -685,7 +1319,8 @@
       "url": "https://www.eenewseurope.com",
       "feed": "https://www.eenewseurope.com/en/feed/",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "register-onprem",
@@ -696,7 +1331,8 @@
       "feed": "https://www.theregister.com/on_prem/headlines.atom",
       "enabled": true,
       "filter": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "hackaday",
@@ -707,7 +1343,8 @@
       "feed": "https://hackaday.com/feed/",
       "enabled": true,
       "filter": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "phoronix",
@@ -719,7 +1356,8 @@
       "enabled": false,
       "filter": true,
       "status": "verified-feed",
-      "note": "Linux-focused hardware news. Off by default."
+      "note": "Linux-focused hardware news. Off by default.",
+      "gate": "strict"
     },
     {
       "id": "digitimes",
@@ -731,7 +1369,8 @@
       "enabled": true,
       "status": "verified-feed",
       "country": "Taiwan",
-      "note": "Taiwan supply-chain reporting. Many full articles are paywalled."
+      "note": "Taiwan supply-chain reporting. Many full articles are paywalled.",
+      "gate": "strict"
     },
     {
       "id": "thelec",
@@ -744,7 +1383,8 @@
       "status": "verified-feed",
       "country": "South Korea",
       "note": "Korean semiconductor and display supply chain.",
-      "filter": true
+      "filter": true,
+      "gate": "strict"
     },
     {
       "id": "businesskorea",
@@ -753,10 +1393,12 @@
       "type": "rss",
       "url": "https://www.businesskorea.co.kr",
       "feed": "https://www.businesskorea.co.kr/rss/allArticle.xml",
-      "enabled": true,
+      "enabled": false,
       "filter": true,
       "status": "verified-feed",
-      "country": "South Korea"
+      "country": "South Korea",
+      "gate": "strict",
+      "note": "Off since 2026-12-19: mostly business, policy or consumer news; the paper now carries technical stories only."
     },
     {
       "id": "eetimes-asia",
@@ -768,7 +1410,8 @@
       "enabled": true,
       "status": "verified-feed",
       "country": "Asia",
-      "filter": true
+      "filter": true,
+      "gate": "strict"
     },
     {
       "id": "scmp-tech",
@@ -777,11 +1420,12 @@
       "type": "rss",
       "url": "https://www.scmp.com/tech",
       "feed": "https://www.scmp.com/rss/36/feed",
-      "enabled": true,
+      "enabled": false,
       "filter": true,
       "status": "verified-feed",
       "country": "Hong Kong",
-      "note": "China's chip industry and export controls."
+      "note": "Off since 2026-12-19: mostly business, policy or consumer news; the paper now carries technical stories only.",
+      "gate": "strict"
     },
     {
       "id": "nikkei-asia",
@@ -790,11 +1434,12 @@
       "type": "rss",
       "url": "https://asia.nikkei.com",
       "feed": "https://asia.nikkei.com/rss/feed/nar",
-      "enabled": true,
+      "enabled": false,
       "filter": true,
       "status": "verified-feed",
       "country": "Japan",
-      "note": "Feed items carry no dates, so they sort last. Many articles are paywalled."
+      "note": "Off since 2026-12-19: mostly business, policy or consumer news; the paper now carries technical stories only.",
+      "gate": "strict"
     },
     {
       "id": "semitoday",
@@ -806,7 +1451,8 @@
       "enabled": true,
       "status": "verified-feed",
       "country": "UK",
-      "note": "Compound semiconductors: GaN, SiC, photonics."
+      "note": "Compound semiconductors: GaN, SiC, photonics.",
+      "gate": "strict"
     },
     {
       "id": "semimedia",
@@ -818,7 +1464,8 @@
       "enabled": true,
       "status": "verified-feed",
       "country": "China",
-      "filter": true
+      "filter": true,
+      "gate": "strict"
     },
     {
       "id": "semidigest",
@@ -830,7 +1477,8 @@
       "enabled": true,
       "status": "verified-feed",
       "country": "US",
-      "note": "Fab processes, materials and manufacturing."
+      "note": "Fab processes, materials and manufacturing.",
+      "gate": "strict"
     },
     {
       "id": "eejournal",
@@ -841,7 +1489,8 @@
       "feed": "https://www.eejournal.com/feed/",
       "enabled": true,
       "status": "verified-feed",
-      "country": "US"
+      "country": "US",
+      "gate": "strict"
     },
     {
       "id": "embedded",
@@ -853,7 +1502,8 @@
       "enabled": true,
       "status": "verified-feed",
       "country": "US",
-      "filter": true
+      "filter": true,
+      "gate": "strict"
     },
     {
       "id": "dcd",
@@ -862,10 +1512,12 @@
       "type": "rss",
       "url": "https://www.datacenterdynamics.com",
       "feed": "https://www.datacenterdynamics.com/en/rss/",
-      "enabled": true,
+      "enabled": false,
       "filter": true,
       "status": "verified-feed",
-      "country": "UK"
+      "country": "UK",
+      "gate": "strict",
+      "note": "Off since 2026-12-19: mostly business, policy or consumer news; the paper now carries technical stories only."
     },
     {
       "id": "gn-majors",
@@ -874,10 +1526,11 @@
       "type": "rss",
       "url": "https://news.google.com",
       "feed": "https://news.google.com/rss/search?q=semiconductor%20%28site%3Areuters.com%20OR%20site%3Abloomberg.com%20OR%20site%3Aft.com%20OR%20site%3Awsj.com%20OR%20site%3Aasia.nikkei.com%29%20when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
-      "enabled": true,
+      "enabled": false,
       "status": "aggregator",
-      "note": "These outlets offer no usable public feed, so this is a Google News search restricted to their sites.",
-      "filter": true
+      "note": "Off since 2026-12-19: mostly business, policy or consumer news; the paper now carries technical stories only.",
+      "filter": true,
+      "gate": "strict"
     },
     {
       "id": "gn-india",
@@ -886,9 +1539,11 @@
       "type": "rss",
       "url": "https://news.google.com",
       "feed": "https://news.google.com/rss/search?q=India%20semiconductor%20when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
-      "enabled": true,
+      "enabled": false,
       "status": "aggregator",
-      "country": "India"
+      "country": "India",
+      "gate": "strict",
+      "note": "Off since 2026-12-19: mostly business, policy or consumer news; the paper now carries technical stories only."
     },
     {
       "id": "gn-europe",
@@ -897,9 +1552,11 @@
       "type": "rss",
       "url": "https://news.google.com",
       "feed": "https://news.google.com/rss/search?q=semiconductor%20%28Europe%20OR%20%22EU%20Chips%20Act%22%29%20when%3A7d&hl=en-GB&gl=GB&ceid=GB%3Aen",
-      "enabled": true,
+      "enabled": false,
       "status": "aggregator",
-      "country": "Europe"
+      "country": "Europe",
+      "gate": "strict",
+      "note": "Off since 2026-12-19: mostly business, policy or consumer news; the paper now carries technical stories only."
     },
     {
       "id": "hpcwire",
@@ -920,7 +1577,8 @@
       "feed": "https://newsletter.semianalysis.com/feed",
       "enabled": true,
       "status": "verified-feed",
-      "note": "Many posts are partly paywalled."
+      "note": "Many posts are partly paywalled.",
+      "gate": "strict"
     },
     {
       "id": "chipsandcheese",
@@ -930,7 +1588,8 @@
       "url": "https://chipsandcheese.com",
       "feed": "https://chipsandcheese.com/feed/",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "morethanmoore",
@@ -940,7 +1599,8 @@
       "url": "https://morethanmoore.substack.com",
       "feed": "https://morethanmoore.substack.com/feed",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "chipletter",
@@ -950,7 +1610,8 @@
       "url": "https://thechipletter.substack.com",
       "feed": "https://thechipletter.substack.com/feed",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "fabricated-knowledge",
@@ -960,7 +1621,8 @@
       "url": "https://www.fabricatedknowledge.com",
       "feed": "https://www.fabricatedknowledge.com/feed",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "sigarch",
@@ -970,7 +1632,8 @@
       "url": "https://www.sigarch.org/blog/",
       "feed": "https://www.sigarch.org/feed/",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "semiwiki",
@@ -980,7 +1643,8 @@
       "url": "https://semiwiki.com",
       "feed": "https://semiwiki.com/feed/",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "asianometry",
@@ -991,7 +1655,8 @@
       "feed": "https://asianometry.substack.com/feed",
       "enabled": false,
       "status": "verified-feed",
-      "note": "No posts since January 2025 (the YouTube channel is still active). Off by default."
+      "note": "No posts since January 2025 (the YouTube channel is still active). Off by default.",
+      "gate": "strict"
     },
     {
       "id": "techinsights",
@@ -1002,7 +1667,8 @@
       "feed": "https://www.techinsights.com/rss.xml",
       "enabled": true,
       "status": "verified-feed",
-      "note": "Teardowns and process analysis. Some content needs a login."
+      "note": "Teardowns and process analysis. Some content needs a login.",
+      "gate": "strict"
     },
     {
       "id": "st-sambanova",
@@ -1014,7 +1680,8 @@
       "companies": [],
       "country": "US",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "st-d-matrix",
@@ -1026,7 +1693,8 @@
       "companies": [],
       "country": "US",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "st-lightmatter",
@@ -1039,7 +1707,8 @@
       "country": "US",
       "enabled": true,
       "status": "verified-feed",
-      "note": "Posts rarely (latest seen 2026-06-03)."
+      "note": "Posts rarely (latest seen 2026-06-03).",
+      "gate": "strict"
     },
     {
       "id": "st-ayar-labs",
@@ -1051,7 +1720,8 @@
       "companies": [],
       "country": "US",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "st-taalas",
@@ -1064,7 +1734,8 @@
       "country": "Canada",
       "enabled": true,
       "status": "verified-feed",
-      "note": "Posts rarely (latest seen 2026-02-19)."
+      "note": "Posts rarely (latest seen 2026-02-19).",
+      "gate": "strict"
     },
     {
       "id": "st-axelera-ai",
@@ -1076,7 +1747,8 @@
       "companies": [],
       "country": "Netherlands",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "st-sipearl",
@@ -1088,7 +1760,8 @@
       "companies": [],
       "country": "France",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "st-codasip",
@@ -1102,7 +1775,8 @@
       ],
       "country": "Czechia",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "st-hailo",
@@ -1114,7 +1788,8 @@
       "companies": [],
       "country": "Israel",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "st-neureality",
@@ -1126,7 +1801,8 @@
       "companies": [],
       "country": "Israel",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "st-xsight-labs",
@@ -1138,7 +1814,8 @@
       "companies": [],
       "country": "Israel",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "st-rebellions",
@@ -1150,7 +1827,8 @@
       "companies": [],
       "country": "South Korea",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "trusted"
     },
     {
       "id": "st-furiosaai",
@@ -1162,7 +1840,8 @@
       "companies": [],
       "country": "South Korea",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "st-deepx",
@@ -1174,7 +1853,8 @@
       "companies": [],
       "country": "South Korea",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "st-rapidus",
@@ -1187,7 +1867,8 @@
       "country": "Japan",
       "enabled": true,
       "status": "verified-feed",
-      "note": "Posts rarely (latest seen undated)."
+      "note": "Posts rarely (latest seen undated).",
+      "gate": "strict"
     },
     {
       "id": "st-incore-semiconductors",
@@ -1201,7 +1882,8 @@
       ],
       "country": "India",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "strict"
     },
     {
       "id": "gn-startups-americas",
@@ -1209,10 +1891,11 @@
       "category": "startups",
       "type": "rss",
       "url": "https://news.google.com",
-      "feed": "https://news.google.com/rss/search?q=Cerebras%20OR%20Groq%20OR%20Tenstorrent%20OR%20%22Etched%20AI%22%20OR%20%22Celestial%20AI%22%20OR%20SiFive%20OR%20MatX%20OR%20Eliyan%20OR%20%22EnCharge%20AI%22%20OR%20%22Positron%20AI%22%20OR%20Extropic%20OR%20%22Normal%20Computing%22%20OR%20PsiQuantum%20OR%20%22Mythic%20AI%22%20OR%20Tachyum%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "feed": "https://news.google.com/rss/search?q=%28Cerebras%20OR%20Groq%20OR%20Tenstorrent%20OR%20%22Etched%20AI%22%20OR%20%22Celestial%20AI%22%20OR%20SiFive%20OR%20MatX%20OR%20Eliyan%20OR%20%22EnCharge%20AI%22%20OR%20%22Positron%20AI%22%20OR%20Extropic%20OR%20%22Normal%20Computing%22%20OR%20PsiQuantum%20OR%20%22Mythic%20AI%22%20OR%20Tachyum%29%20%28architecture%20OR%20chiplet%20OR%20tapeout%20OR%20benchmark%20OR%20prototype%20OR%20packaging%20OR%20inference%29%20when%3A14d&hl=en-US&gl=US&ceid=US%3Aen",
       "enabled": true,
       "status": "aggregator",
-      "note": "Google News search covering North American startups that publish no feed."
+      "note": "Google News search covering North American startups that publish no feed.",
+      "gate": "strict"
     },
     {
       "id": "gn-startups-europe",
@@ -1220,10 +1903,11 @@
       "category": "startups",
       "type": "rss",
       "url": "https://news.google.com",
-      "feed": "https://news.google.com/rss/search?q=VSORA%20OR%20Semidynamics%20OR%20Openchip%20OR%20Fractile%20OR%20%22Vaire%20Computing%22%20OR%20Lumai%20OR%20%22Black%20Semiconductor%22%20OR%20NextSilicon%20OR%20SiPearl%20OR%20%22Axelera%20AI%22%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "feed": "https://news.google.com/rss/search?q=%28VSORA%20OR%20Semidynamics%20OR%20Openchip%20OR%20Fractile%20OR%20%22Vaire%20Computing%22%20OR%20Lumai%20OR%20%22Black%20Semiconductor%22%20OR%20NextSilicon%20OR%20SiPearl%20OR%20%22Axelera%20AI%22%29%20%28architecture%20OR%20chiplet%20OR%20tapeout%20OR%20benchmark%20OR%20prototype%20OR%20packaging%20OR%20inference%29%20when%3A14d&hl=en-US&gl=US&ceid=US%3Aen",
       "enabled": true,
       "status": "aggregator",
-      "note": "Google News search covering European and Israeli startups."
+      "note": "Google News search covering European and Israeli startups.",
+      "gate": "strict"
     },
     {
       "id": "gn-startups-asia",
@@ -1231,10 +1915,11 @@
       "category": "startups",
       "type": "rss",
       "url": "https://news.google.com",
-      "feed": "https://news.google.com/rss/search?q=%22Preferred%20Networks%22%20OR%20EdgeCortix%20OR%20%22Moore%20Threads%22%20OR%20%22Biren%20Technology%22%20OR%20Enflame%20OR%20Rapidus%20OR%20Mindgrove%20OR%20Netrasemi%20OR%20Rebellions%20OR%20FuriosaAI%20OR%20DEEPX%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "feed": "https://news.google.com/rss/search?q=%28%22Preferred%20Networks%22%20OR%20EdgeCortix%20OR%20%22Moore%20Threads%22%20OR%20%22Biren%20Technology%22%20OR%20Enflame%20OR%20Rapidus%20OR%20Mindgrove%20OR%20Netrasemi%20OR%20Rebellions%20OR%20FuriosaAI%20OR%20DEEPX%29%20%28architecture%20OR%20chiplet%20OR%20tapeout%20OR%20benchmark%20OR%20prototype%20OR%20packaging%20OR%20inference%29%20when%3A14d&hl=en-US&gl=US&ceid=US%3Aen",
       "enabled": true,
       "status": "aggregator",
-      "note": "Google News search covering Asian startups (Japan, Korea, China, India)."
+      "note": "Google News search covering Asian startups (Japan, Korea, China, India).",
+      "gate": "strict"
     },
     {
       "id": "arxiv-ar",
@@ -1244,7 +1929,8 @@
       "url": "https://arxiv.org/list/cs.AR/recent",
       "feed": "https://rss.arxiv.org/rss/cs.AR",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "open"
     },
     {
       "id": "arxiv-et",
@@ -1254,7 +1940,9 @@
       "url": "https://arxiv.org/list/cs.ET/recent",
       "feed": "https://rss.arxiv.org/rss/cs.ET",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "open",
+      "filter": true
     },
     {
       "id": "arxiv-dc",
@@ -1265,7 +1953,8 @@
       "feed": "https://rss.arxiv.org/rss/cs.DC",
       "enabled": false,
       "status": "verified-feed",
-      "note": "High volume, about 50 a day. Off by default."
+      "note": "High volume, about 50 a day. Off by default.",
+      "gate": "open"
     },
     {
       "id": "openalex-hw",
@@ -1276,7 +1965,8 @@
       "feed": "https://api.openalex.org/works?filter=primary_topic.subfield.id:1708,from_publication_date:{since}&sort=cited_by_count:desc&per_page=25",
       "enabled": true,
       "status": "verified-feed",
-      "note": "The most-cited papers of the last 120 days, from the free OpenAlex scholarly index."
+      "note": "The most-cited papers of the last 120 days, from the free OpenAlex scholarly index.",
+      "gate": "open"
     },
     {
       "id": "ieee-cal",
@@ -1286,7 +1976,8 @@
       "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=10208",
       "feed": "https://ieeexplore.ieee.org/rss/TOC10208.XML",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "open"
     },
     {
       "id": "ieee-micro",
@@ -1296,7 +1987,8 @@
       "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=40",
       "feed": "https://ieeexplore.ieee.org/rss/TOC40.XML",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "open"
     },
     {
       "id": "ieee-jssc",
@@ -1306,7 +1998,8 @@
       "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4",
       "feed": "https://ieeexplore.ieee.org/rss/TOC4.XML",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "open"
     },
     {
       "id": "ieee-ojsscs",
@@ -1317,7 +2010,8 @@
       "feed": "https://ieeexplore.ieee.org/rss/TOC8782712.XML",
       "enabled": true,
       "openAccess": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "open"
     },
     {
       "id": "ieee-edl",
@@ -1327,7 +2021,8 @@
       "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=55",
       "feed": "https://ieeexplore.ieee.org/rss/TOC55.XML",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "open"
     },
     {
       "id": "acm-taco",
@@ -1338,7 +2033,8 @@
       "feed": "https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=taco",
       "enabled": true,
       "openAccess": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "open"
     },
     {
       "id": "nature-electronics",
@@ -1348,7 +2044,8 @@
       "url": "https://www.nature.com/natelectron/",
       "feed": "https://www.nature.com/natelectron.rss",
       "enabled": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "open"
     },
     {
       "id": "mdpi-electronics",
@@ -1360,7 +2057,8 @@
       "enabled": true,
       "openAccess": true,
       "status": "verified-feed",
-      "note": "MDPI sometimes refuses automated readers (HTTP 403) after several requests in a row. The collector retries on the next run."
+      "note": "MDPI sometimes refuses automated readers (HTTP 403) after several requests in a row. The collector retries on the next run.",
+      "gate": "open"
     },
     {
       "id": "mdpi-jlpea",
@@ -1371,7 +2069,8 @@
       "feed": "https://www.mdpi.com/rss/journal/jlpea",
       "enabled": true,
       "openAccess": true,
-      "status": "verified-feed"
+      "status": "verified-feed",
+      "gate": "open"
     },
     {
       "id": "mdpi-micromachines",
@@ -1383,7 +2082,8 @@
       "enabled": false,
       "openAccess": true,
       "status": "verified-feed",
-      "note": "Mostly MEMS and microfluidics. Off by default."
+      "note": "Mostly MEMS and microfluidics. Off by default.",
+      "gate": "open"
     },
     {
       "id": "li-nvidia",

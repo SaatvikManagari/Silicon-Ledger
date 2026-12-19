@@ -15,6 +15,7 @@ from datetime import timedelta
 
 from common import (NOW, age_days, fetch, is_google_news, kw, load_json, parse_feed, path, save_json,
                     split_publisher, strip, date_of, title_key)
+from technical import Gate
 
 REG = load_json(path("data", "sources.json"))
 TAX = REG["taxonomy"]
@@ -22,6 +23,7 @@ COMP = {k: [kw(w) for w in v] for k, v in TAX["companies"].items()}
 TOPIC = {k: [kw(w) for w in v] for k, v in TAX["topics"].items()}
 EXCL = [kw(w) for w in TAX.get("exclude", [])]
 BIZ = [kw(w) for w in TAX.get("businessExclude", [])]
+GATE = Gate(TAX["technical"])
 BOILERPLATE = re.compile(r"^(publication information|table of contents|information for authors|editorial board|front cover|back cover|blank page|ieee .{0,60}(society|information)|call for papers)", re.I)
 
 # How long items stay in the paper, and how many per source.
@@ -34,6 +36,37 @@ def tag(text, base):
     companies = list(dict.fromkeys(base + [k for k, ps in COMP.items() if any(p.search(text) for p in ps)]))
     topics = [k for k, ps in TOPIC.items() if any(p.search(text) for p in ps)]
     return companies, topics
+
+
+def admit(source, title, summary):
+    """The paper's editorial rule: technical stories only. Also re-applied to stored items on every run."""
+    gate = source.get("gate", "strict")
+    if BOILERPLATE.search(title):
+        return False
+    if gate != "open" and any(p.search(title) for p in BIZ):
+        return False  # business news lives on the separate Business page
+    text = f"{title} {summary or ''}"
+    if source.get("filter"):
+        if any(p.search(text) for p in EXCL):
+            return False
+        _, t = tag(text, [])
+        if not set(t) & set(source.get("filterTopics", ["semiconductors", "architecture", "electronics"])):
+            return False
+    return GATE.check(title, summary, gate)[0]
+
+
+STOP = set("a an the of to in on for with and or its it is as at by from new first next gen says say will be how why what "
+           "news ai chip chips semiconductor technology inc launches unveils begins targets platform memory".split())
+
+
+def story_words(title):
+    return {w for w in re.findall(r"[a-z0-9]+", title.lower()) if w not in STOP and len(w) > 1}
+
+
+def same_story(a, b):
+    """Two headlines about one event: at least 3 shared distinctive words covering half of the shorter headline."""
+    shared = len(a & b)
+    return shared >= 3 and shared >= 0.5 * min(len(a), len(b))
 
 
 def rows_for(source):
@@ -64,24 +97,17 @@ def collect(source):
         if r.get("date") and (NOW - r["date"]).days > RETAIN_DAYS.get(cat, 30):
             continue
         title, via = r["title"], r.get("via")
-        if BOILERPLATE.search(title):
-            continue
         if is_google_news(source):
             title, via = split_publisher(title)
-        if any(p.search(title) for p in BIZ):
-            continue  # business news lives on the separate Business page
-        text = f"{title} {r.get('summary') or ''}"
-        if source.get("filter"):
-            if any(p.search(text) for p in EXCL):
-                continue
-            _, t = tag(text, [])
-            if not set(t) & set(source.get("filterTopics", ["semiconductors", "architecture", "electronics"])):
-                continue
+        summary = "" if is_google_news(source) else (r.get("summary") or "")
+        if not admit(source, title, summary):
+            continue
+        text = f"{title} {summary}"
         companies, topics = tag(text, source.get("companies", []))
         it = {"id": hashlib.sha1(url.encode()).hexdigest()[:12], "title": title, "url": url,
               "source": source["id"], "category": cat,
               "published": r["date"].isoformat() if r.get("date") else None,
-              "summary": "" if is_google_news(source) else (r.get("summary") or ""),
+              "summary": summary,
               "companies": companies, "topics": topics}
         if via and (is_google_news(source) or source["type"] == "openalex"):
             it["via"] = via
@@ -108,7 +134,7 @@ def main():
     status, merged = {}, {}
     for source, items, err in results:
         sid, cat = source["id"], source["category"]
-        old = [i for i in prev_items.values() if i["source"] == sid]
+        old = [i for i in prev_items.values() if i["source"] == sid and admit(source, i["title"], i.get("summary"))]
         if err:
             st = {"ok": False, "error": err, "lastOk": prev_status.get(sid, {}).get("lastOk")}
             keep = old  # keep last good items for a failing source
@@ -128,14 +154,21 @@ def main():
 
     # drop sources that were disabled or removed from the registry
     items = [i for i in merged.values() if i["source"] in enabled]
-    # de-duplicate the same story syndicated across feeds (registry order wins)
-    order = {s["id"]: n for n, s in enumerate(REG["sources"])}
-    items.sort(key=lambda i: order.get(i["source"], 999))
-    seen_titles, uniq = set(), []
+    # de-duplicate the same story across feeds: direct feeds first, then news-search results, which are
+    # also dropped when they only rewrite a story already in (published within 5 days of it)
+    order = {s["id"]: (is_google_news(s), n) for n, s in enumerate(REG["sources"])}
+    items.sort(key=lambda i: i.get("published") or i.get("seen") or "", reverse=True)
+    items.sort(key=lambda i: order[i["source"]])
+    seen_titles, stories, uniq = set(), [], []
     for i in items:
         k = title_key(i["title"])
         if k in seen_titles:
             continue
+        if i["category"] not in ("papers", "journals"):
+            words, age = story_words(i["title"]), age_days(i)
+            if order[i["source"]][0] and any(abs(age - a) <= 5 and same_story(words, w) for w, a in stories):
+                continue
+            stories.append((words, age))
         seen_titles.add(k)
         uniq.append(i)
     uniq.sort(key=lambda i: i.get("published") or i.get("seen") or "", reverse=True)
