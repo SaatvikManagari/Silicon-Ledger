@@ -37,11 +37,12 @@ export async function startCollection(repo) {
   const token = getToken();
   if (!token) return { ok: false, message: 'No owner key in this browser.', short: 'No owner key in this browser' };
   try {
-    // If a scheduled or manual collection is already queued or running, just wait for that one.
-    const runs = await gh(repo, token, `/actions/workflows/${WORKFLOW}/runs?per_page=5`);
+    // If a manual collection is already queued or running, just wait for that one.
+    // Scheduled runs are ignored: most of them only check the time and collect nothing.
+    const runs = await gh(repo, token, `/actions/workflows/${WORKFLOW}/runs?event=workflow_dispatch&per_page=5`);
     if (!runs.ok) return fail(runs.status);
     const { workflow_runs: list = [] } = await runs.json();
-    if (list.some((r) => r.status !== 'completed' && r.event !== 'push')) return { ok: true, already: true };
+    if (list.some((r) => r.status !== 'completed' && r.event === 'workflow_dispatch')) return { ok: true, already: true };
     const r = await gh(repo, token, `/actions/workflows/${WORKFLOW}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main' }) });
     return r.status === 204 ? { ok: true } : fail(r.status);
   } catch {

@@ -1,11 +1,18 @@
 name: Collect and publish
 
-# Every 3 hours: refresh the main paper and the separate Business page, commit the data, deploy to Pages.
+# About every 3 hours: refresh the main paper and the separate Business page, commit the data, deploy to Pages.
 # Also deploys (without collecting) whenever code is pushed to main.
+# GitHub skips many scheduled runs, so it tries every 30 minutes; scripts/due.py lets a try through only
+# when the last edition is nearly 3 hours old. Other tries stop after the first job and deploy nothing.
 on:
   schedule:
-    - cron: "7 */3 * * *"
+    - cron: "13,43 * * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Collect now, even if the last edition is recent"
+        type: boolean
+        default: true
   push:
     branches: [main]
 
@@ -14,17 +21,40 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: collect-and-publish
-  cancel-in-progress: false
-
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      collect: ${{ steps.due.outputs.collect }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - id: due
+        env:
+          EVENT: ${{ github.event_name }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$EVENT" = "push" ]; then R=false
+          elif [ "$EVENT" = "workflow_dispatch" ] && [ "$FORCE" = "true" ]; then R=true
+          else R=$(python3 scripts/due.py); fi
+          echo "collect=$R" >> "$GITHUB_OUTPUT"
+          echo "event=$EVENT collect=$R"
+
   collect:
-    if: github.event_name != 'push'
+    needs: check
+    if: needs.check.outputs.collect == 'true'
+    # Job-level groups: a "not due yet" try never queues here, so it cannot displace a real run.
+    concurrency:
+      group: collect
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -62,7 +92,7 @@ jobs:
   # Package the site in its own job so the artifact is fully registered before deploy-pages looks for it.
   build:
     needs: collect
-    if: always() && (needs.collect.result == 'success' || needs.collect.result == 'skipped')
+    if: always() && (needs.collect.result == 'success' || (github.event_name == 'push' && needs.collect.result == 'skipped'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -82,6 +112,9 @@ jobs:
   deploy:
     needs: build
     if: always() && needs.build.result == 'success'
+    concurrency:
+      group: deploy-pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages

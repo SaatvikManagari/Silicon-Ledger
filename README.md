@@ -40,7 +40,7 @@ Then open http://localhost:8417.
 - Repository: https://github.com/SaatvikManagari/Silicon-Ledger
 - Site: https://saatvikmanagari.github.io/Silicon-Ledger/
 
-`.github/workflows/update.yml` runs **every 3 hours** (and on demand from the Actions tab):
+`.github/workflows/update.yml` runs **about every 3 hours** (and on demand from the Actions tab). GitHub skips many scheduled runs, so it tries every 30 minutes, and `scripts/due.py` lets a try through only when the last edition is nearly 3 hours old:
 
 1. `scripts/collect.py` refreshes the paper (`data/feed.json`).
 2. `scripts/collect_business.py` refreshes the Business page (`data/business/feed.json` and `markets.json`). It reads only the business registry.
